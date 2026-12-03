@@ -43,10 +43,11 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{border:1px solid 
 .wr{flex-wrap:wrap}.wr>div{flex:0 0 31%}
 #pa{display:none}
 @media print{body.pr-arch main,body.pr-arch nav,body.pr-arch header,body.pr-arch .ov{display:none!important}body.pr-arch #pa{display:block}.pa-pg{page-break-after:always;text-align:center;font-size:16px}.pa-pg img{max-width:100%;max-height:235mm;margin-top:6mm}}
+#cam{align-items:stretch;flex-direction:column;background:#000;z-index:65}#cam video{flex:1;min-height:0;width:100%;object-fit:contain;background:#000}.cb{display:flex;gap:8px;padding:12px;background:#111}.cb button{margin:0}
 </style></head><body>
 <header id="hd">IT Monthly Plan</header><main id="app"></main>
 <nav><a data-t="today">اليوم</a><a data-t="month">الشهر</a><a data-t="stmt">بيان مرور</a><a data-t="arch">الأرشيف</a><a data-t="lv">الإجازات</a><a data-t="plan">الخطة</a></nav>
-<div id="sheet" class="ov" hidden onclick="if(event.target===this)closeSheet()"></div><div id="vw" class="ov" hidden></div><div id="toast"></div><div id="pa"></div>
+<div id="sheet" class="ov" hidden onclick="if(event.target===this)closeSheet()"></div><div id="vw" class="ov" hidden></div><div id="cam" class="ov" hidden></div><div id="toast"></div><div id="pa"></div>
 <input type="file" id="fc" class="hid" accept="image/*" capture="environment" onchange="gotFile(this)"><input type="file" id="fg" class="hid" accept="image/*" onchange="gotFile(this)">
 <script>
 const DEC={"2026-12-01":"المقر","2026-12-02":"المقر","2026-12-03":"الصحة","2026-12-06":"متنقل البحر الأحمر 6","2026-12-07":"مصيف الغردقة","2026-12-08":"المقر","2026-12-09":"المقر","2026-12-10":"الغردقة الرئيسي","2026-12-13":"ميدان الدهار","2026-12-14":"الجولة","2026-12-15":"المقر","2026-12-16":"المقر","2026-12-17":"ميناء الغردقة","2026-12-20":"متنقل البحر الأحمر (1)","2026-12-21":"التحرير","2026-12-22":"المقر","2026-12-23":"المقر","2026-12-24":"الغردقة فرع","2026-12-27":"متنقل البحر الأحمر (4)","2026-12-28":"مجلس المدينة","2026-12-29":"المقر","2026-12-30":"المقر","2026-12-31":"المستقبل"};
@@ -100,13 +101,26 @@ function toast(t){document.getElementById("toast").textContent=t}
 function askV(i,k){const id=V(TODAY)[i][k];PT={kind:"v",i,k,id};openSheet(NM[k],id)}
 function askL(j){const id=j>=0?(LD[TODAY]||[])[j]:null;PT={kind:"l",j,id};openSheet("مستند الإجازة",id)}
 function openSheet(t,id){document.getElementById("fg").multiple=PT.kind==="l"&&!id;const e=document.getElementById("sheet");
- e.innerHTML=`<div class="sh"><b>${t}</b><label class="btn" for="fc" onclick="closeSheet()">📷 فتح الكاميرا</label><label class="btn sec" for="fg" onclick="closeSheet()" style="margin-top:8px">🖼 اختيار من المعرض / الملفات</label>${id?`<button class="sec" onclick="closeSheet();view('${id}','${q(t)}')">👁 عرض الصورة</button><button class="sec" style="color:#b33" onclick="rmPh()">🗑 حذف الصورة</button>`:""}<button class="sec" onclick="closeSheet()">إلغاء</button></div>`;e.hidden=false}
+ e.innerHTML=`<div class="sh"><b>${t}</b><button onclick="camOpen()">📷 فتح الكاميرا</button><label class="btn sec" for="fg" onclick="closeSheet()" style="margin-top:8px">🖼 اختيار من المعرض / الملفات</label>${id?`<button class="sec" onclick="closeSheet();view('${id}','${q(t)}')">👁 عرض الصورة</button><button class="sec" style="color:#b33" onclick="rmPh()">🗑 حذف الصورة</button>`:""}<button class="sec" onclick="closeSheet()">إلغاء</button></div>`;e.hidden=false}
 function closeSheet(){document.getElementById("sheet").hidden=true}
+async function storeData(p,data){const id=await addPh(data);
+ if(p.kind==="v"){const v=V(TODAY)[p.i];if(!v)return;if(v[p.k])await idbDel(v[p.k]);v[p.k]=id;save()}
+ else{const a=LD[TODAY]=LD[TODAY]||[];const j=p.id?a.indexOf(p.id):-1;if(j>=0){await idbDel(p.id);a[j]=id}else a.push(id);saveLD()}}
 async function gotFile(inp){const fs=[...inp.files],p=PT;inp.value="";if(!fs.length||!p)return;toast("جاري حفظ الصورة...");
- try{for(const f of fs){const id=await addPh(await imgP(f));
-  if(p.kind==="v"){const v=V(TODAY)[p.i];if(!v)continue;if(v[p.k])await idbDel(v[p.k]);v[p.k]=id;save()}
-  else{const a=LD[TODAY]=LD[TODAY]||[];const j=p.id?a.indexOf(p.id):-1;if(j>=0){await idbDel(p.id);a[j]=id}else a.push(id);saveLD()}}}
- catch(e){alert("تعذر حفظ الصورة: "+e.message)}toast("");render()}
+ try{for(const f of fs)await storeData(p,await imgP(f))}catch(e){alert("تعذر حفظ الصورة: "+e.message)}toast("");render()}
+let CS=null;
+function camStop(){if(CS){CS.getTracks().forEach(t=>t.stop());CS=null}const w=document.getElementById("cam");w.hidden=true;w.innerHTML=""}
+function nativeCam(){camStop();document.getElementById("fc").click()}
+async function camOpen(){closeSheet();const w=document.getElementById("cam");
+ try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error("unsupported");
+  CS=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1920},height:{ideal:1920}},audio:false});
+  w.innerHTML=`<video id="cv" autoplay playsinline muted></video><div class="cb"><button class="sec" onclick="camStop()">إلغاء</button><button class="ok" style="flex:2" onclick="camShot()">📸 التقاط</button><button class="sec" onclick="nativeCam()">كاميرا الجهاز</button></div>`;
+  w.hidden=false;const v=document.getElementById("cv");v.srcObject=CS;try{await v.play()}catch(e){}
+ }catch(e){camStop();alert("تعذر فتح الكاميرا داخل التطبيق ("+((e&&(e.name||e.message))||"")+"). تأكد من السماح بالكاميرا للموقع من إعدادات المتصفح. هجرب كاميرا الجهاز.");document.getElementById("fc").click()}}
+async function camShot(){const v=document.getElementById("cv"),p=PT;if(!v||!v.videoWidth||!p)return;
+ const c=document.createElement("canvas"),k=Math.min(1,1600/Math.max(v.videoWidth,v.videoHeight));c.width=Math.round(v.videoWidth*k);c.height=Math.round(v.videoHeight*k);c.getContext("2d").drawImage(v,0,0,c.width,c.height);
+ const data=c.toDataURL("image/jpeg",.78);camStop();toast("جاري حفظ الصورة...");
+ try{await storeData(p,data)}catch(e){alert("تعذر حفظ الصورة: "+e.message)}toast("");render()}
 async function rmPh(){const p=PT;closeSheet();if(!p||!p.id||!confirm("حذف الصورة؟"))return;await idbDel(p.id);
  if(p.kind==="v"){delete V(TODAY)[p.i][p.k];save()}else{LD[TODAY]=(LD[TODAY]||[]).filter(x=>x!==p.id);if(!LD[TODAY].length)delete LD[TODAY];saveLD()}render()}
 function view(id,cap){const w=document.getElementById("vw");w.innerHTML=`<div class="vb"><b>${cap||""}</b><span><a onclick="savePh('${id}')">⬇️ حفظ</a><a onclick="document.getElementById('vw').hidden=true">✕ إغلاق</a></span></div><img src="${ps(id)}">`;w.hidden=false}
