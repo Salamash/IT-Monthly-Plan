@@ -51,8 +51,8 @@ const ymLabel=ym=>MON[+ym.slice(5)-1]+" "+ar(ym.slice(0,4));
 const planOf=d=>(PL[d.slice(0,7)]||{})[d];
 const V=d=>S[d]||[];
 const offices=()=>[...new Set([...Object.values(PL).flatMap(m=>Object.values(m)),...CUSTOM,...Object.values(S).flat().map(v=>v.office)])];
-const TODAY=new URLSearchParams(location.search).get("d")||iso(new Date());
-let YM=localStorage.getItem("ym")||TODAY.slice(0,7);
+const REAL=new URLSearchParams(location.search).get("d")||iso(new Date());let TODAY=REAL;
+let YM=localStorage.getItem("ym")||REAL.slice(0,7);
 const months=()=>[...new Set([...Object.keys(PL),...Object.keys(S).map(d=>d.slice(0,7)),YM])].sort();
 let tab=(location.hash||"#today").slice(1);
 function setYM(v){YM=v;localStorage.setItem("ym",v);render()}
@@ -64,15 +64,21 @@ function pick(i,k){const f=document.createElement("input");f.type="file";f.accep
 function add(o){if(!o)return;(S[TODAY]=V(TODAY)).push({office:o});save();render()}
 function addSel(){add(document.getElementById("sel").value)}
 function del(i){if(confirm("حذف هذه الزيارة؟")){S[TODAY].splice(i,1);if(!S[TODAY].length)delete S[TODAY];save();render()}}
+function setDay(v){if(v){TODAY=v;render()}}
+function goDay(n){const d=new Date(TODAY+"T12:00");d.setDate(d.getDate()+n);setDay(iso(d))}
+function openDay(d){TODAY=d;tab="today";location.hash="today";render()}
+function missing(){const out=[];Object.keys(S).sort().forEach(d=>{if(d<REAL&&S[d].some(v=>!v.t||!v.l))out.push(d)});for(let i=1;i<=3;i++){const x=new Date(REAL+"T12:00");x.setDate(x.getDate()-i);const d=iso(x);if(planOf(d)&&!V(d).length&&!out.includes(d))out.push(d)}
+ return out.sort().slice(-6)}
 function today(){const p=planOf(TODAY),vs=V(TODAY);
+ const bar=`<div class="mp noprint"><button class="sec" onclick="goDay(-1)">›</button><input type="date" value="${TODAY}" onchange="setDay(this.value)" style="margin:0;flex:1"><button class="sec" onclick="goDay(1)">‹</button></div>`+(TODAY!==REAL?`<div class="card" style="background:#fff1d6"><b>أنت تعدل يوم ${fmt(TODAY)}</b><button class="sec" onclick="setDay(REAL)">الرجوع لليوم</button></div>`:"")+(TODAY===REAL&&missing().length?`<div class="card" style="background:#fff1d6"><b>⚠ أيام ناقصة (زيارة أو تقارير)</b>${missing().map(d=>`<div class="row" onclick="openDay('${d}')" style="cursor:pointer"><span>${fmt(d)}</span><span class="tag chg">افتح اليوم ›</span></div>`).join("")}</div>`:"");
  const head=`<div class="card"><div class="muted">${fmt(TODAY)}</div>${p?`<div class="muted">الخطة:</div><div class="big">${p}</div>`:`<div class="big">لا يوجد مرور في الخطة</div>`}
  ${p&&!vs.some(v=>v.office===p)?`<button class="ok" onclick="add('${p}')">تأكيد المرور على ${p}</button>`:""}
  <select id="sel"><option value="">${vs.length||p?"إضافة مكتب آخر زرته":"سجل زيارة: اختر المكتب"}</option>${offices().map(x=>`<option>${x}</option>`).join("")}</select>
  <button class="sec" onclick="addSel()">+ إضافة زيارة</button></div>`;
- return head+vs.map((v,i)=>`<div class="card"><div class="row" style="border:0"><b style="font-size:18px">${i+1}. ${v.office}</b><span>${v.office!==p?'<span class="tag chg">خارج الخطة</span> ':'<span class="tag done">تم ✓</span> '}<a onclick="del(${i})" style="color:#b33">حذف</a></span></div><div class="thumbs">
+ return bar+head+vs.map((v,i)=>`<div class="card"><div class="row" style="border:0"><b style="font-size:18px">${i+1}. ${v.office}</b><span>${v.office!==p?'<span class="tag chg">خارج الخطة</span> ':'<span class="tag done">تم ✓</span> '}<a onclick="del(${i})" style="color:#b33">حذف</a></span></div><div class="thumbs">
  ${["t","l"].map(k=>v[k]?`<div style="flex:1"><img src="${v[k]}" onclick="pick(${i},'${k}')"><div class="muted" style="text-align:center">${NM[k]} ✓</div></div>`:`<div class="ph" onclick="pick(${i},'${k}')">📷<br>${NM[k]}<br><span class="muted">اضغط للتصوير أو الرفع</span></div>`).join("")}</div></div>`).join("")}
 function month(){const pl=PL[YM]||{};const ds=[...new Set([...Object.keys(pl),...Object.keys(S).filter(d=>d.startsWith(YM))])].sort();
- return picker()+`<div class="card"><b>${ymLabel(YM)}</b>`+(ds.length?ds.map(d=>{const vs=V(d);return `<div class="row"><span>${fmt(d)}</span><span>${vs.length?vs.map(v=>`${v.office} ${v.t&&v.l?"📎":""}`).join(" + "):`<span class="muted">${pl[d]||""}</span>`}</span></div>`}).join(""):`<div class="muted" style="padding:10px 0">لا توجد خطة لهذا الشهر. أضفها من تبويب "الخطة".</div>`)+`</div>`}
+ return picker()+`<div class="card"><b>${ymLabel(YM)}</b><div class="muted">اضغط على أي يوم لتأكيد الزيارة أو إضافة التقارير</div>`+(ds.length?ds.map(d=>{const vs=V(d);return `<div class="row" onclick="openDay('${d}')" style="cursor:pointer"><span>${fmt(d)}</span><span>${vs.length?vs.map(v=>`${v.office} ${v.t&&v.l?"📎":"⚠"}`).join(" + "):`<span class="muted">${pl[d]||""}</span>`} <span class="muted">‹</span></span></div>`}).join(""):`<div class="muted" style="padding:10px 0">لا توجد خطة لهذا الشهر. أضفها من تبويب "الخطة".</div>`)+`</div>`}
 function setName(v){localStorage.setItem("empname",v)}
 function ymRows(){const rows=[];Object.keys(S).filter(d=>d.startsWith(YM)).sort().forEach(d=>S[d].forEach(v=>rows.push([d,v.office])));return rows}
 function stmt(){const rows=ymRows();const nm=localStorage.getItem("empname")||"سلامة شكري صبري";
