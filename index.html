@@ -31,47 +31,148 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{border:1px solid 
 .st th,.st td{border:1px solid #000;padding:0;height:19px;font-size:11px;font-weight:400}.st th{font-weight:700;height:16px}
 .notes{margin-top:14px;font-size:12px;font-weight:700}.sig{margin-top:14px;font-weight:700;font-size:12px;padding-right:8px}
 @media print{main{padding:0}html,body{height:auto}@page{size:letter;margin:10mm}.sheet{border:4px double #000;aspect-ratio:auto;min-height:0;height:245mm;overflow:hidden;font-size:15px;padding:16mm 14mm}.hdr img{height:90px}.hl{font-size:17px}.ttl{font-size:19px}.st th,.st td{height:9.5mm;font-size:15px}.notes,.sig{font-size:16px}.ttl input{border:0}}
+.mp{display:flex;gap:8px;align-items:center;margin-bottom:10px}.mp button{width:50px;margin:0}.mp select{margin:0;flex:1}input[type=month]{font:inherit;width:100%;padding:11px;border-radius:10px;border:1px solid #c5d0da;margin-top:8px}
 </style></head><body>
 <header id="hd">IT Monthly Plan</header><main id="app"></main>
-<nav><a data-t="today">اليوم</a><a data-t="month">الشهر</a><a data-t="stmt">بيان مرور</a></nav>
+<nav><a data-t="today">اليوم</a><a data-t="month">الشهر</a><a data-t="stmt">بيان مرور</a><a data-t="plan">الخطة</a></nav>
 <script>
-const PLAN={"2026-12-01":"المقر","2026-12-02":"المقر","2026-12-03":"الصحة","2026-12-06":"متنقل البحر الأحمر 6","2026-12-07":"مصيف الغردقة","2026-12-08":"المقر","2026-12-09":"المقر","2026-12-10":"الغردقة الرئيسي","2026-12-13":"ميدان الدهار","2026-12-14":"الجولة","2026-12-15":"المقر","2026-12-16":"المقر","2026-12-17":"ميناء الغردقة","2026-12-20":"متنقل البحر الأحمر (1)","2026-12-21":"التحرير","2026-12-22":"المقر","2026-12-23":"المقر","2026-12-24":"الغردقة فرع","2026-12-27":"متنقل البحر الأحمر (4)","2026-12-28":"مجلس المدينة","2026-12-29":"المقر","2026-12-30":"المقر","2026-12-31":"المستقبل"};
-const OFFICES=[...new Set(Object.values(PLAN))];
+const DEC={"2026-12-01":"المقر","2026-12-02":"المقر","2026-12-03":"الصحة","2026-12-06":"متنقل البحر الأحمر 6","2026-12-07":"مصيف الغردقة","2026-12-08":"المقر","2026-12-09":"المقر","2026-12-10":"الغردقة الرئيسي","2026-12-13":"ميدان الدهار","2026-12-14":"الجولة","2026-12-15":"المقر","2026-12-16":"المقر","2026-12-17":"ميناء الغردقة","2026-12-20":"متنقل البحر الأحمر (1)","2026-12-21":"التحرير","2026-12-22":"المقر","2026-12-23":"المقر","2026-12-24":"الغردقة فرع","2026-12-27":"متنقل البحر الأحمر (4)","2026-12-28":"مجلس المدينة","2026-12-29":"المقر","2026-12-30":"المقر","2026-12-31":"المستقبل"};
 const DAYS=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
 const MON=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
-let S=JSON.parse(localStorage.getItem("visits2")||"{}"); // date -> [{office,t,l}]
+const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+let S=J("visits2",{}),PL=J("plans",null),CUSTOM=J("offices",[]);
+if(!PL){PL={"2026-12":DEC};localStorage.setItem("plans",JSON.stringify(PL))}
 const save=()=>localStorage.setItem("visits2",JSON.stringify(S));
+const savePL=()=>{localStorage.setItem("plans",JSON.stringify(PL));localStorage.setItem("offices",JSON.stringify(CUSTOM))};
 const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const ar=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
 const fmt=s=>{const d=new Date(s+"T12:00");return DAYS[d.getDay()]+" "+ar(d.getDate())+" "+MON[d.getMonth()]};
-const TODAY=new URLSearchParams(location.search).get("d")||iso(new Date());
-let tab=(location.hash||"#today").slice(1);
-function img(file,cb){const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const c=document.createElement("canvas"),k=Math.min(1,1000/i.width);c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",.7))};i.src=r.result};r.readAsDataURL(file)}
+const ymLabel=ym=>MON[+ym.slice(5)-1]+" "+ar(ym.slice(0,4));
+const planOf=d=>(PL[d.slice(0,7)]||{})[d];
 const V=d=>S[d]||[];
+const offices=()=>[...new Set([...Object.values(PL).flatMap(m=>Object.values(m)),...CUSTOM,...Object.values(S).flat().map(v=>v.office)])];
+const TODAY=new URLSearchParams(location.search).get("d")||iso(new Date());
+let YM=localStorage.getItem("ym")||TODAY.slice(0,7);
+const months=()=>[...new Set([...Object.keys(PL),...Object.keys(S).map(d=>d.slice(0,7)),YM])].sort();
+let tab=(location.hash||"#today").slice(1);
+function setYM(v){YM=v;localStorage.setItem("ym",v);render()}
+function mv(n){let y=+YM.slice(0,4),m=+YM.slice(5)-1+n;y+=Math.floor(m/12);m=((m%12)+12)%12;setYM(y+"-"+String(m+1).padStart(2,"0"))}
+const picker=()=>`<div class="mp noprint"><button class="sec" onclick="mv(-1)">›</button><select onchange="setYM(this.value)">${months().map(m=>`<option value="${m}" ${m==YM?"selected":""}>${ymLabel(m)}</option>`).join("")}</select><button class="sec" onclick="mv(1)">‹</button></div>`;
+function img(file,cb){const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const c=document.createElement("canvas"),k=Math.min(1,1000/i.width);c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",.7))};i.src=r.result};r.readAsDataURL(file)}
 const NM={t:"التقرير الفني",l:"خطاب إنهاء المأمورية"};
 function pick(i,k){const f=document.createElement("input");f.type="file";f.accept="image/*";f.onchange=()=>img(f.files[0],u=>{V(TODAY)[i][k]=u;save();render()});f.click()}
 function add(o){if(!o)return;(S[TODAY]=V(TODAY)).push({office:o});save();render()}
 function addSel(){add(document.getElementById("sel").value)}
 function del(i){if(confirm("حذف هذه الزيارة؟")){S[TODAY].splice(i,1);if(!S[TODAY].length)delete S[TODAY];save();render()}}
-function today(){const p=PLAN[TODAY],vs=V(TODAY);
+function today(){const p=planOf(TODAY),vs=V(TODAY);
  const head=`<div class="card"><div class="muted">${fmt(TODAY)}</div>${p?`<div class="muted">الخطة:</div><div class="big">${p}</div>`:`<div class="big">لا يوجد مرور في الخطة</div>`}
  ${p&&!vs.some(v=>v.office===p)?`<button class="ok" onclick="add('${p}')">تأكيد المرور على ${p}</button>`:""}
- <select id="sel"><option value="">${vs.length||p?"إضافة مكتب آخر زرته":"سجل زيارة: اختر المكتب"}</option>${OFFICES.map(x=>`<option>${x}</option>`).join("")}</select>
+ <select id="sel"><option value="">${vs.length||p?"إضافة مكتب آخر زرته":"سجل زيارة: اختر المكتب"}</option>${offices().map(x=>`<option>${x}</option>`).join("")}</select>
  <button class="sec" onclick="addSel()">+ إضافة زيارة</button></div>`;
  return head+vs.map((v,i)=>`<div class="card"><div class="row" style="border:0"><b style="font-size:18px">${i+1}. ${v.office}</b><span>${v.office!==p?'<span class="tag chg">خارج الخطة</span> ':'<span class="tag done">تم ✓</span> '}<a onclick="del(${i})" style="color:#b33">حذف</a></span></div><div class="thumbs">
  ${["t","l"].map(k=>v[k]?`<div style="flex:1"><img src="${v[k]}" onclick="pick(${i},'${k}')"><div class="muted" style="text-align:center">${NM[k]} ✓</div></div>`:`<div class="ph" onclick="pick(${i},'${k}')">📷<br>${NM[k]}<br><span class="muted">اضغط للتصوير أو الرفع</span></div>`).join("")}</div></div>`).join("")}
-function month(){const ds=[...new Set([...Object.keys(PLAN),...Object.keys(S)])].sort();return `<div class="card"><b>ديسمبر ${ar(2026)}</b>`+ds.map(d=>{const vs=V(d);return `<div class="row"><span>${fmt(d)}</span><span>${vs.length?vs.map(v=>`${v.office} ${v.t&&v.l?"📎":""}`).join(" + "):`<span class="muted">${PLAN[d]||""}</span>`}</span></div>`}).join("")+`</div>`}
+function month(){const pl=PL[YM]||{};const ds=[...new Set([...Object.keys(pl),...Object.keys(S).filter(d=>d.startsWith(YM))])].sort();
+ return picker()+`<div class="card"><b>${ymLabel(YM)}</b>`+(ds.length?ds.map(d=>{const vs=V(d);return `<div class="row"><span>${fmt(d)}</span><span>${vs.length?vs.map(v=>`${v.office} ${v.t&&v.l?"📎":""}`).join(" + "):`<span class="muted">${pl[d]||""}</span>`}</span></div>`}).join(""):`<div class="muted" style="padding:10px 0">لا توجد خطة لهذا الشهر. أضفها من تبويب "الخطة".</div>`)+`</div>`}
 function setName(v){localStorage.setItem("empname",v)}
-function stmt(){const rows=[];Object.keys(S).sort().forEach(d=>S[d].forEach(v=>rows.push([d,v])));
- const nm=localStorage.getItem("empname")||"سلامة شكري صبري";const n=rows.length;
- const tr=Array.from({length:n},(_,i)=>{const r=rows[i];const x=new Date(r[0]+"T12:00");return `<tr><td>${r[1].office}</td><td>${ar(x.getDate())}/${ar(x.getMonth()+1)}/${ar(x.getFullYear())}</td><td>${DAYS[x.getDay()]}</td></tr>`}).join("");
- return `<div class="sheet"><div class="hdr"><div class="hl"><b>الهيئة القومية للبريد</b><b>منطقة بريد البحر الأحمر</b><b>إدارة تكنولوجيا المعلومات</b></div><img src="data:image/jpeg;base64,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"></div>
+function ymRows(){const rows=[];Object.keys(S).filter(d=>d.startsWith(YM)).sort().forEach(d=>S[d].forEach(v=>rows.push([d,v.office])));return rows}
+function stmt(){const rows=ymRows();const nm=localStorage.getItem("empname")||"سلامة شكري صبري";
+ const tr=rows.map(r=>{const x=new Date(r[0]+"T12:00");return `<tr><td>${r[1]}</td><td>${ar(x.getDate())}/${ar(x.getMonth()+1)}/${ar(x.getFullYear())}</td><td>${DAYS[x.getDay()]}</td></tr>`}).join("");
+ return picker()+`<div class="sheet"><div class="hdr"><div class="hl"><b>الهيئة القومية للبريد</b><b>منطقة بريد البحر الأحمر</b><b>إدارة تكنولوجيا المعلومات</b></div><img src="data:image/jpeg;base64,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"></div>
  <div class="ttl">بيان مرور السيد / <input id="nm" value="${nm}" style="width:${nm.length+3}ch" oninput="setName(this.value);this.style.width=(this.value.length+3)+'ch'"> أخصائي تشغيل نظم ومعلومات</div>
- <div class="mon">عن شهر ${ar(12)} / ${ar(2026)}</div>
+ <div class="mon">عن شهر ${MON[+YM.slice(5)-1]} / ${ar(YM.slice(0,4))}</div>
  <table class="st"><tr><th style="width:52%">اسم المكتب</th><th>التاريخ</th><th>اليوم</th></tr>${tr}</table>
  <div class="notes"><p>. مذكرة معروض على رئيس القسم تكنولوجيا المعلومات بمبررات تغيير أيام المرور أو المكتب</p><p>. التأكد من تشغيل ماكينات ال POS و ماكينات ATM واذا وجد عطل يجب كتابته في التقرير</p></div>
- <div class="sig">رئيس قسم تكنولوجيا المعلومات</div></div><button class="noprint" onclick="print()">🖨️ طباعة البيان</button>`}
-function render(){document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.t==tab));document.getElementById("hd").innerHTML='<span dir="ltr">IT Monthly Plan</span> <span style="font-weight:400;opacity:.8;font-size:14px">· '+{today:"اليوم",month:"خطة الشهر",stmt:"بيان مرور"}[tab]+"</span>";document.getElementById("app").innerHTML={today,month,stmt}[tab]()}
+ <div class="sig">رئيس قسم تكنولوجيا المعلومات</div></div>${rows.length?"":'<div class="muted noprint" style="text-align:center;margin-bottom:8px">لا توجد زيارات مسجلة في هذا الشهر</div>'}<button class="noprint ok" id="pdfbtn" onclick="dlPdf()">⬇️ تحميل PDF</button><button class="noprint sec" onclick="sharePdf()">📤 مشاركة / فتح في تطبيق آخر</button><button class="noprint sec" onclick="print()">🖨️ طباعة (بديل)</button>`}
+async function makePdf(){
+ await document.fonts.load('700 40px CairoE');await document.fonts.load('400 40px CairoE');
+ const rows=ymRows();const nm=(localStorage.getItem("empname")||"سلامة شكري صبري");
+ const W=1700,H=2200,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+ x.fillStyle="#fff";x.fillRect(0,0,W,H);x.fillStyle="#000";x.strokeStyle="#000";
+ x.lineWidth=9;x.strokeRect(70,70,W-140,H-140);x.lineWidth=3;x.strokeRect(92,92,W-184,H-184);
+ x.direction="rtl";x.textBaseline="middle";
+ const R=W-170,L=170;
+ const F=(w,z)=>x.font=w+" "+z+"px CairoE, sans-serif";
+ F(700,42);x.textAlign="right";
+ ["الهيئة القومية للبريد","منطقة بريد البحر الأحمر","إدارة تكنولوجيا المعلومات"].forEach((t,i)=>x.fillText(t,R,215+i*68));
+ const im=document.querySelector(".hdr img");
+ if(im){const lw=380,lh=lw*im.naturalHeight/im.naturalWidth;x.drawImage(im,L,310-lh/2,lw,lh)}
+ F(700,50);x.textAlign="center";
+ const full="بيان مرور السيد / "+nm+" أخصائي تشغيل نظم ومعلومات";
+ const maxw=R-L;let lines=[];
+ if(x.measureText(full).width<=maxw)lines=[full];else lines=["بيان مرور السيد / "+nm,"أخصائي تشغيل نظم ومعلومات"];
+ let y=470;lines.forEach(t=>{x.fillText(t,W/2,y);y+=76});
+ F(700,42);x.textAlign="right";x.fillText("عن شهر "+MON[+YM.slice(5)-1]+" / "+ar(YM.slice(0,4)),R,y+30);
+ y+=95;
+ const cw=[R-L-760,430,330];
+ const xs=[R,R-cw[0],R-cw[0]-cw[1],L];
+ const avail=1290;let rh=Math.min(82,Math.floor(avail/(rows.length+1)));rh=Math.max(rh,40);
+ const fs=Math.round(rh*0.42);
+ x.lineWidth=2.5;
+ const line=(yy,cells,bold)=>{for(let i=0;i<3;i++){const x1=xs[i],x2=xs[i+1];x.strokeRect(Math.min(x1,x2),yy,Math.abs(x1-x2),rh);F(bold?700:400,Math.min(fs+4,42));x.textAlign="center";x.fillText(cells[i],(x1+x2)/2,yy+rh/2+2)}};
+ line(y,["اسم المكتب","التاريخ","اليوم"],1);
+ rows.forEach((r,i)=>{const d=new Date(r[0]+"T12:00");line(y+rh*(i+1),[r[1],ar(d.getDate())+"/"+ar(d.getMonth()+1)+"/"+ar(d.getFullYear()),DAYS[d.getDay()]],0)});
+ y+=rh*(rows.length+1)+80;
+ F(700,38);x.textAlign="right";
+ const wrap=t=>{const w=t.split(" ");let ls=[],cur="";w.forEach(k=>{const tt=cur?cur+" "+k:k;if(x.measureText(tt).width>R-L&&cur){ls.push(cur);cur=k}else cur=tt});ls.push(cur);return ls};
+ ["مذكرة معروض على رئيس القسم تكنولوجيا المعلومات بمبررات تغيير أيام المرور أو المكتب .","التأكد من تشغيل ماكينات ال POS و ماكينات ATM واذا وجد عطل يجب كتابته في التقرير ."].forEach(t=>{wrap(t).forEach(l=>{x.fillText(l,R,y);y+=62});y+=22});
+ y+=30;F(700,40);x.fillText("رئيس قسم تكنولوجيا المعلومات",R-30,y);
+ return c;
+}
+function pdfBytes(c){
+ const jpg=Uint8Array.from(atob(c.toDataURL("image/jpeg",.92).split(",")[1]),ch=>ch.charCodeAt(0));
+ const te=new TextEncoder(),parts=[],offs=[];let len=0;
+ const push=b=>{if(typeof b==="string")b=te.encode(b);parts.push(b);len+=b.length};
+ push("%PDF-1.4\n");
+ const o=(n,body)=>{offs[n]=len;push(n+" 0 obj\n");body();push("\nendobj\n")};
+ o(1,()=>push("<</Type/Catalog/Pages 2 0 R>>"));
+ o(2,()=>push("<</Type/Pages/Kids[3 0 R]/Count 1>>"));
+ o(3,()=>push("<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/Resources<</XObject<</Im0 4 0 R>>>>/Contents 5 0 R>>"));
+ o(4,()=>{push("<</Type/XObject/Subtype/Image/Width "+c.width+"/Height "+c.height+"/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length "+jpg.length+">>\nstream\n");push(jpg);push("\nendstream")});
+ const cs="q 612 0 0 792 0 0 cm /Im0 Do Q";
+ o(5,()=>push("<</Length "+cs.length+">>\nstream\n"+cs+"\nendstream"));
+ const xr=len;let t="xref\n0 6\n0000000000 65535 f \n";for(let i=1;i<=5;i++)t+=String(offs[i]).padStart(10,"0")+" 00000 n \n";
+ push(t+"trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n"+xr+"\n%%EOF");
+ const out=new Uint8Array(len);let p=0;parts.forEach(b=>{out.set(b,p);p+=b.length});return out;
+}
+function dl(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),1000)}
+async function dlPdf(){const b=document.getElementById("pdfbtn");b.textContent="جاري التجهيز...";
+ try{dl(new Blob([pdfBytes(await makePdf())],{type:"application/pdf"}),"bayan-moror-"+YM+".pdf")}catch(e){alert("تعذر إنشاء الملف: "+e.message)}
+ b.textContent="⬇️ تحميل PDF"}
+async function sharePdf(){
+ try{const f=new File([pdfBytes(await makePdf())],"bayan-moror-"+YM+".pdf",{type:"application/pdf"});
+  if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:"بيان مرور"});else dl(f,f.name)}catch(e){if(e.name!=="AbortError")alert("تعذرت المشاركة: "+e.message)}}
+// ---- plan editor
+let EDIT=null,WE=false;
+const dim=ym=>new Date(+ym.slice(0,4),+ym.slice(5),0).getDate();
+function editLoad(ym){EDIT={ym,vals:Object.assign({},PL[ym]||{})}}
+function editDays(){const out=[];for(let i=1;i<=dim(EDIT.ym);i++){const d=EDIT.ym+"-"+String(i).padStart(2,"0"),w=new Date(d+"T12:00").getDay();if(WE||(w!==5&&w!==6))out.push(d)}return out}
+function planEd(){if(!EDIT)editLoad(YM);const os=offices();
+ const opt=v=>`<option value="">—</option>${os.map(o=>`<option ${o===v?"selected":""}>${o}</option>`).join("")}<option value="__new">＋ مكتب جديد...</option>`;
+ return `<div class="card"><b>إضافة / تعديل خطة شهر</b><input type="month" id="ymin" value="${EDIT.ym}" onchange="if(this.value){editLoad(this.value);render()}">
+ <label class="muted" style="display:block;margin-top:8px"><input type="checkbox" ${WE?"checked":""} onchange="WE=this.checked;render()"> إظهار الجمعة والسبت</label>
+ <button class="sec" onclick="copyPrev()">نسخ خطة الشهر السابق</button>
+ <select id="fillsel"><option value="">املأ كل الأيام الفاضية بـ...</option>${os.map(o=>`<option>${o}</option>`).join("")}</select><button class="sec" onclick="fillBlank()">تعبئة</button></div>
+ <div class="card">${editDays().map(d=>`<div class="row"><span>${fmt(d)}</span><select style="width:55%;margin:0" onchange="setOff('${d}',this)">${opt(EDIT.vals[d])}</select></div>`).join("")}</div>
+ <button class="ok" onclick="savePlan()">💾 حفظ خطة ${ymLabel(EDIT.ym)}</button>
+ <div class="card" style="margin-top:12px"><b>نسخة احتياطية</b><div class="muted">بياناتك محفوظة على الموبايل فقط. احفظ نسخة من وقت لآخر.</div>
+ <button class="sec" onclick="expo()">⬇️ حفظ نسخة احتياطية</button><button class="sec" onclick="impo()">⬆️ استرجاع من نسخة</button></div>`}
+function setOff(d,sel){if(sel.value==="__new"){const n=(prompt("اسم المكتب الجديد")||"").trim();if(n){if(!offices().includes(n))CUSTOM.push(n);EDIT.vals[d]=n;savePL()}else delete EDIT.vals[d];render()}else if(sel.value)EDIT.vals[d]=sel.value;else delete EDIT.vals[d]}
+function fillBlank(){const v=document.getElementById("fillsel").value;if(!v)return;editDays().forEach(d=>{if(!EDIT.vals[d])EDIT.vals[d]=v});render()}
+function copyPrev(){let y=+EDIT.ym.slice(0,4),m=+EDIT.ym.slice(5)-1;y+=m?0:-1;m=m?m-1:11;const pv=PL[y+"-"+String(m+1).padStart(2,"0")];
+ if(!pv){alert("لا توجد خطة للشهر السابق");return}
+ if(Object.keys(EDIT.vals).length&&!confirm("سيتم استبدال الخانات الحالية. متأكد؟"))return;
+ EDIT.vals={};const days=new Set(editDays());Object.keys(pv).forEach(d=>{const nd=EDIT.ym+d.slice(7);if(days.has(nd))EDIT.vals[nd]=pv[d]});render()}
+function savePlan(){const v={};Object.keys(EDIT.vals).sort().forEach(d=>{if(EDIT.vals[d])v[d]=EDIT.vals[d]});
+ if(!Object.keys(v).length){alert("الخطة فاضية");return}PL[EDIT.ym]=v;savePL();YM=EDIT.ym;localStorage.setItem("ym",YM);tab="month";location.hash="month";alert("تم حفظ الخطة");render()}
+function expo(){const d={v:1,plans:PL,visits:S,offices:CUSTOM,name:localStorage.getItem("empname")||""};
+ dl(new Blob([JSON.stringify(d)],{type:"application/json"}),"it-plan-backup-"+iso(new Date())+".json")}
+function impo(){const f=document.createElement("input");f.type="file";f.accept=".json,application/json";f.onchange=async()=>{try{const d=JSON.parse(await f.files[0].text());
+ if(!d.plans||!d.visits)throw new Error("ملف غير صحيح");if(!confirm("سيتم استبدال كل البيانات الحالية بالنسخة. متأكد؟"))return;
+ localStorage.setItem("plans",JSON.stringify(d.plans));localStorage.setItem("visits2",JSON.stringify(d.visits));localStorage.setItem("offices",JSON.stringify(d.offices||[]));if(d.name)localStorage.setItem("empname",d.name);
+ PL=d.plans;S=d.visits;CUSTOM=d.offices||[];EDIT=null;alert("تم الاسترجاع");render()}catch(e){alert("تعذر الاسترجاع: "+e.message)}};f.click()}
+function render(){document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.t==tab));
+ document.getElementById("hd").innerHTML='<span dir="ltr">IT Monthly Plan</span> <span style="font-weight:400;opacity:.8;font-size:14px">· '+{today:"اليوم",month:"خطة الشهر",stmt:"بيان مرور",plan:"الخطة"}[tab]+"</span>";
+ document.getElementById("app").innerHTML={today,month,stmt,plan:planEd}[tab]()}
 document.querySelectorAll("nav a").forEach(a=>a.onclick=()=>{tab=a.dataset.t;location.hash=tab;render()});
 render();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
