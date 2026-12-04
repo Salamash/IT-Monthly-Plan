@@ -44,15 +44,78 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{border:1px solid 
 #pa{display:none}
 @media print{body.pr-arch main,body.pr-arch nav,body.pr-arch header,body.pr-arch .ov{display:none!important}body.pr-arch #pa{display:block}.pa-pg{page-break-after:always;text-align:center;font-size:16px}.pa-pg img{max-width:100%;max-height:235mm;margin-top:6mm}}
 #cam{align-items:stretch;flex-direction:column;background:#000;z-index:65}#cam video{flex:1;min-height:0;width:100%;object-fit:contain;background:#000}.cb{display:flex;gap:8px;padding:12px;background:#111}.cb button{margin:0}
+
+body{background:#f2f5f8;padding-bottom:84px}
+header{background:linear-gradient(135deg,#0d6aa3,#08486f);padding:16px 18px;font-size:18px;box-shadow:0 2px 12px #0b5c8e40;position:sticky;top:0;z-index:5;letter-spacing:.2px}
+.card{border-radius:18px;border:1px solid #e4ebf1;box-shadow:0 2px 12px #0b5c8e12;padding:16px}
+button,.btn{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:13px 14px;background:linear-gradient(135deg,#0d6aa3,#0b5c8e);box-shadow:0 2px 6px #0b5c8e33}
+button.sec,.btn.sec{background:#e6eff6;color:#0b5c8e;box-shadow:none}button.ok{background:linear-gradient(135deg,#23a05b,#1b8049);box-shadow:0 2px 6px #1f8a4c33}
+.ic{flex:none;vertical-align:-4px;margin-inline-end:6px}button .ic,.btn .ic{margin:0}.tag{display:inline-flex;align-items:center;gap:4px;padding:3px 10px}.tag .ic{margin:0}
+select,input[type=date],input[type=month],input[type=text]{border-radius:12px;border:1px solid #d3dee8;background:#fff}
+nav{background:#fffffff2;backdrop-filter:blur(8px);border-top:1px solid #e1e8ee;padding:6px 0 8px;box-shadow:0 -4px 16px #0b5c8e10}
+nav a{display:flex!important;flex-direction:column;align-items:center;gap:2px;font-size:11px!important;padding:2px 0!important;color:#7a8896;font-weight:700}
+nav a.on{border:0!important;color:#0b5c8e}nav .nb{display:flex;align-items:center;justify-content:center;width:46px;height:28px;border-radius:14px}nav a.on .nb{background:#dbeaf5}nav .ic{margin:0}
+.ph{color:#0b5c8e;border-color:#b9cddd;background:#f8fbfd;border-radius:14px}.thumbs img{border-radius:12px;border:1px solid #e1e8ee}
+.sh{border-radius:22px 22px 0 0}.row .muted{font-size:13px}
+
+/* ---- v11: generated forms ---- */
+#dv{background:#0b1a26;z-index:62;flex-direction:column;align-items:stretch}
+#dv[hidden]{display:none}
+.dh{display:flex;justify-content:space-between;align-items:center;color:#fff;padding:12px 16px;font-size:16px;font-weight:700}
+.dh a{color:#9ccfff;font-weight:700;display:flex;align-items:center;gap:4px}
+.db{flex:1;min-height:0;overflow:auto;padding:0 10px 10px;display:flex;align-items:flex-start;justify-content:center}
+.db img{width:100%;max-width:620px;margin:auto;display:block;border-radius:4px;background:#fff;box-shadow:0 6px 24px #000a;cursor:zoom-in}
+.db img.big{max-width:none;width:200%;cursor:zoom-out}
+.ov.top{z-index:70}
+.df{display:flex;flex-wrap:wrap;gap:8px;padding:10px 12px 14px;background:#0b1a26}
+.df button{margin:0;flex:1 1 46%;font-size:14px;padding:11px 6px}
+.dbtns{display:flex;gap:8px;margin-top:8px}.dbtns button{margin:0;flex:1;font-size:14px;padding:11px 6px}
+.er{border:1px solid #e4ebf1;border-radius:12px;padding:10px;margin-top:8px}
+.erh{display:flex;justify-content:space-between;font-size:13px;color:#6b7a88;font-weight:700}
+.er input{margin-top:6px}
+.sh{max-height:90vh;overflow:auto}.fl{font-size:13px;color:#6b7a88;margin-top:8px}.sug{position:sticky;bottom:-1px;background:#fff;border-top:1px solid #e4ebf1;padding:8px 0;display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px}.sug .muted{font-size:12px;width:100%}.lchrow{padding:0 12px 10px;gap:8px;flex-wrap:nowrap}.lchrow .chip{flex:0 1 auto!important;font-size:12px!important;padding:9px 10px!important;white-space:nowrap}
+.chip.on{background:#1f8a4c!important;color:#fff!important;border:1px solid #1f8a4c!important}
+.nfb{border:1px solid #cfe0ee;background:#f3f9fd;border-radius:12px;padding:10px 12px;margin-top:10px}
+.nfb.on{background:#e9f7ef;border-color:#bfe4cf}
+.nfb label{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px;color:#0b3d5c}
+.nfb input[type=checkbox]{width:22px;height:22px;margin:0;flex:0 0 auto;accent-color:#1f8a4c}
+.nfb .muted{font-size:12px;margin-top:5px;line-height:1.6}
+#rr.lk{opacity:.45;pointer-events:none}
+button[disabled]{opacity:.45}
+.chip{width:auto!important;margin:0!important;padding:7px 11px!important;font-size:13px!important;background:#e6eff6!important;color:#0b5c8e!important;border-radius:20px!important;box-shadow:none!important;display:inline-block!important}.er textarea{width:100%;margin-top:6px;font:inherit;font-size:15px;padding:10px;border-radius:12px;border:1px solid #d3dee8;background:#fff;min-height:52px;resize:vertical}.er input{width:100%}#oa{width:100%;margin-top:6px}
+@media print{body.pr-doc main,body.pr-doc nav,body.pr-doc header,body.pr-doc .ov{display:none!important}body.pr-doc #pa{display:block}body.pr-doc{padding:0!important;margin:0!important}body.pr-doc .pa-pg{page-break-after:auto}body.pr-doc .pa-pg img{display:block;margin:0 auto;max-height:238mm;max-width:100%}}
 </style></head><body>
 <header id="hd">IT Monthly Plan</header><main id="app"></main>
 <nav><a data-t="today">اليوم</a><a data-t="month">الشهر</a><a data-t="stmt">بيان مرور</a><a data-t="arch">الأرشيف</a><a data-t="lv">الإجازات</a><a data-t="plan">الخطة</a></nav>
-<div id="sheet" class="ov" hidden onclick="if(event.target===this)closeSheet()"></div><div id="vw" class="ov" hidden></div><div id="cam" class="ov" hidden></div><div id="toast"></div><div id="pa"></div>
+<div id="sheet" class="ov" hidden onclick="if(event.target===this)closeSheet()"></div><div id="vw" class="ov" hidden></div><div id="cam" class="ov" hidden></div><div id="dv" class="ov" hidden></div><div id="toast"></div><div id="pa"></div>
 <input type="file" id="fc" class="hid" accept="image/*" capture="environment" onchange="gotFile(this)"><input type="file" id="fg" class="hid" accept="image/*" onchange="gotFile(this)">
 <script>
 const DEC={"2026-12-01":"المقر","2026-12-02":"المقر","2026-12-03":"الصحة","2026-12-06":"متنقل البحر الأحمر 6","2026-12-07":"مصيف الغردقة","2026-12-08":"المقر","2026-12-09":"المقر","2026-12-10":"الغردقة الرئيسي","2026-12-13":"ميدان الدهار","2026-12-14":"الجولة","2026-12-15":"المقر","2026-12-16":"المقر","2026-12-17":"ميناء الغردقة","2026-12-20":"متنقل البحر الأحمر (1)","2026-12-21":"التحرير","2026-12-22":"المقر","2026-12-23":"المقر","2026-12-24":"الغردقة فرع","2026-12-27":"متنقل البحر الأحمر (4)","2026-12-28":"مجلس المدينة","2026-12-29":"المقر","2026-12-30":"المقر","2026-12-31":"المستقبل"};
 const DAYS=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
 const MON=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+const ICONS={
+today:'<rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/>',
+month:'<rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/>',
+stmt:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/>',
+arch:'<rect x="3" y="3" width="18" height="5" rx="1.5"/><path d="M5 8v11a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8M10 12h4"/>',
+sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+plan:'<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 12h6M9 16h4"/>',
+camera:'<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3.5"/>',
+image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>',
+eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+trash:'<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5"/>',
+download:'<path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>',
+upload:'<path d="M12 15V3M7 8l5-5 5 5M4 21h16"/>',
+share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>',
+printer:'<path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
+save:'<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/>',
+x:'<path d="M18 6 6 18M6 6l12 12"/>',
+check:'<path d="M20 6 9 17l-5-5"/>',
+alert:'<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/>',
+paperclip:'<path d="m21.4 11-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/>'};
+ICONS.lv=ICONS.sun;
+const ic=(n,z=20)=>`<svg class="ic" viewBox="0 0 24 24" width="${z}" height="${z}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]}</svg>`;
+document.querySelector("nav").innerHTML=[["today","اليوم"],["month","الشهر"],["stmt","بيان مرور"],["arch","الأرشيف"],["lv","الإجازات"],["plan","الخطة"]].map(([t,l])=>`<a data-t="${t}"><span class="nb">${ic(t,22)}</span>${l}</a>`).join("");
 const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
 let LD=J("leaveDocs",{}),LVN=J("leaveNames",{}),LV=J("leaves",{}),S=J("visits2",{}),PL=J("plans",null),CUSTOM=J("offices",[]);
 if(!PL){PL={"2026-12":DEC};localStorage.setItem("plans",JSON.stringify(PL))}
@@ -101,8 +164,8 @@ function toast(t){document.getElementById("toast").textContent=t}
 function askV(i,k){const id=V(TODAY)[i][k];PT={kind:"v",i,k,id};openSheet(NM[k],id)}
 function askL(j){const id=j>=0?(LD[TODAY]||[])[j]:null;PT={kind:"l",j,id};openSheet("مستند الإجازة",id)}
 function openSheet(t,id){document.getElementById("fg").multiple=PT.kind==="l"&&!id;const e=document.getElementById("sheet");
- e.innerHTML=`<div class="sh"><b>${t}</b><button onclick="camOpen()">📷 فتح الكاميرا</button><label class="btn sec" for="fg" onclick="closeSheet()" style="margin-top:8px">🖼 اختيار من المعرض / الملفات</label>${id?`<button class="sec" onclick="closeSheet();view('${id}','${q(t)}')">👁 عرض الصورة</button><button class="sec" style="color:#b33" onclick="rmPh()">🗑 حذف الصورة</button>`:""}<button class="sec" onclick="closeSheet()">إلغاء</button></div>`;e.hidden=false}
-function closeSheet(){document.getElementById("sheet").hidden=true}
+ e.innerHTML=`<div class="sh"><b>${t}</b><button onclick="camOpen()">${ic("camera")}فتح الكاميرا</button><label class="btn sec" for="fg" onclick="closeSheet()" style="margin-top:8px">${ic("image")}اختيار من المعرض / الملفات</label>${id?`<button class="sec" onclick="closeSheet();view('${id}','${q(t)}')">${ic("eye")}عرض الصورة</button><button class="sec" style="color:#b33" onclick="rmPh()">${ic("trash")}حذف الصورة</button>`:""}<button class="sec" onclick="closeSheet()">إلغاء</button></div>`;e.hidden=false}
+function closeSheet(){const e=document.getElementById("sheet");e.hidden=true;e.classList.remove("top")}
 async function storeData(p,data){const id=await addPh(data);
  if(p.kind==="v"){const v=V(TODAY)[p.i];if(!v)return;if(v[p.k])await idbDel(v[p.k]);v[p.k]=id;save()}
  else{const a=LD[TODAY]=LD[TODAY]||[];const j=p.id?a.indexOf(p.id):-1;if(j>=0){await idbDel(p.id);a[j]=id}else a.push(id);saveLD()}}
@@ -114,7 +177,7 @@ function nativeCam(){camStop();document.getElementById("fc").click()}
 async function camOpen(){closeSheet();const w=document.getElementById("cam");
  try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error("unsupported");
   CS=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1920},height:{ideal:1920}},audio:false});
-  w.innerHTML=`<video id="cv" autoplay playsinline muted></video><div class="cb"><button class="sec" onclick="camStop()">إلغاء</button><button class="ok" style="flex:2" onclick="camShot()">📸 التقاط</button><button class="sec" onclick="nativeCam()">كاميرا الجهاز</button></div>`;
+  w.innerHTML=`<video id="cv" autoplay playsinline muted></video><div class="cb"><button class="sec" onclick="camStop()">إلغاء</button><button class="ok" style="flex:2" onclick="camShot()">${ic("camera")}التقاط</button><button class="sec" onclick="nativeCam()">كاميرا الجهاز</button></div>`;
   w.hidden=false;const v=document.getElementById("cv");v.srcObject=CS;try{await v.play()}catch(e){}
  }catch(e){camStop();alert("تعذر فتح الكاميرا داخل التطبيق ("+((e&&(e.name||e.message))||"")+"). تأكد من السماح بالكاميرا للموقع من إعدادات المتصفح. هجرب كاميرا الجهاز.");document.getElementById("fc").click()}}
 async function camShot(){const v=document.getElementById("cv"),p=PT;if(!v||!v.videoWidth||!p)return;
@@ -123,7 +186,7 @@ async function camShot(){const v=document.getElementById("cv"),p=PT;if(!v||!v.vi
  try{await storeData(p,data)}catch(e){alert("تعذر حفظ الصورة: "+e.message)}toast("");render()}
 async function rmPh(){const p=PT;closeSheet();if(!p||!p.id||!confirm("حذف الصورة؟"))return;await idbDel(p.id);
  if(p.kind==="v"){delete V(TODAY)[p.i][p.k];save()}else{LD[TODAY]=(LD[TODAY]||[]).filter(x=>x!==p.id);if(!LD[TODAY].length)delete LD[TODAY];saveLD()}render()}
-function view(id,cap){const w=document.getElementById("vw");w.innerHTML=`<div class="vb"><b>${cap||""}</b><span><a onclick="savePh('${id}')">⬇️ حفظ</a><a onclick="document.getElementById('vw').hidden=true">✕ إغلاق</a></span></div><img src="${ps(id)}">`;w.hidden=false}
+function view(id,cap){const w=document.getElementById("vw");w.innerHTML=`<div class="vb"><b>${cap||""}</b><span><a onclick="savePh('${id}')">${ic("download",18)} حفظ</a><a onclick="document.getElementById('vw').hidden=true">${ic("x",18)} إغلاق</a></span></div><img src="${ps(id)}">`;w.hidden=false}
 async function savePh(id){try{dl(await (await fetch(ps(id))).blob(),"photo-"+id+".jpg")}catch(e){alert("تعذر الحفظ")}}
 function add(o){if(!o)return;(S[TODAY]=V(TODAY)).push({office:o});save();render()}
 function addSel(){add(document.getElementById("sel").value)}
@@ -134,16 +197,16 @@ function openDay(d){TODAY=d;tab="today";location.hash="today";render()}
 function missing(){const out=[];Object.keys(S).sort().forEach(d=>{if(d<REAL&&!LV[d]&&S[d].some(v=>needRep(v)&&(!v.t||!v.l)))out.push(d)});for(let i=1;i<=3;i++){const x=new Date(REAL+"T12:00");x.setDate(x.getDate()-i);const d=iso(x);if(planOf(d)&&!LV[d]&&!V(d).length&&!out.includes(d))out.push(d)}
  return out.sort().slice(-6)}
 function today(){const p=planOf(TODAY),vs=V(TODAY);
- const bar=`<div class="mp noprint"><button class="sec" onclick="goDay(-1)">›</button><input type="date" value="${TODAY}" onchange="setDay(this.value)" style="margin:0;flex:1"><button class="sec" onclick="goDay(1)">‹</button></div>`+(TODAY!==REAL?`<div class="card" style="background:#fff1d6"><b>أنت تعدل يوم ${fmt(TODAY)}</b><button class="sec" onclick="setDay(REAL)">الرجوع لليوم</button></div>`:"")+(TODAY===REAL&&missing().length?`<div class="card" style="background:#fff1d6"><b>⚠ أيام ناقصة (زيارة أو تقارير)</b>${missing().map(d=>`<div class="row" onclick="openDay('${d}')" style="cursor:pointer"><span>${fmt(d)}</span><span class="tag chg">افتح اليوم ›</span></div>`).join("")}</div>`:"");
+ const bar=`<div class="mp noprint"><button class="sec" onclick="goDay(-1)">›</button><input type="date" value="${TODAY}" onchange="setDay(this.value)" style="margin:0;flex:1"><button class="sec" onclick="goDay(1)">‹</button></div>`+(TODAY!==REAL?`<div class="card" style="background:#fff1d6"><b>أنت تعدل يوم ${fmt(TODAY)}</b><button class="sec" onclick="setDay(REAL)">الرجوع لليوم</button></div>`:"")+(TODAY===REAL&&missing().length?`<div class="card" style="background:#fff1d6"><b>${ic("alert")}أيام ناقصة (زيارة أو تقارير)</b>${missing().map(d=>`<div class="row" onclick="openDay('${d}')" style="cursor:pointer"><span>${fmt(d)}</span><span class="tag chg">افتح اليوم ›</span></div>`).join("")}</div>`:"");
  const head=`<div class="card"><div class="muted">${fmt(TODAY)}</div>${p?`<div class="muted">الخطة:</div><div class="big">${p}</div>`:`<div class="big">لا يوجد مرور في الخطة</div>`}
  ${p&&!LV[TODAY]&&!vs.some(v=>v.office===p)?`<button class="ok" onclick="add('${p}')">تأكيد المرور على ${p}</button>`:""}
  <select id="sel"><option value="">${vs.length||p?"إضافة مكتب آخر زرته":"سجل زيارة: اختر المكتب"}</option>${offices().map(x=>`<option>${x}</option>`).join("")}</select>
  <button class="sec" onclick="addSel()">+ إضافة زيارة</button></div>`;
- const lv=LV[TODAY]?`<div class="card" style="background:#eef3ff"><b>🌴 ${LV[TODAY]}</b> <span class="muted">(عدم مرور)</span>${LV[TODAY]==="إجازة رسمية"?`<input type="text" list="offn" placeholder="اسم الإجازة الرسمية (مثال: عيد الفطر)" value="${(LVN[TODAY]||"").replace(/"/g,"&quot;")}" oninput="setLvName(this.value)" style="font:inherit;width:100%;padding:11px;border-radius:10px;border:1px solid #c5d0da;margin-top:8px"><datalist id="offn">${OFFN.map(n=>`<option value="${n}">`).join("")}</datalist>`:""}${LV[TODAY]!=="إجازة رسمية"?`<div class="muted" style="margin-top:10px">📄 صورة مستند الإجازة (اختياري)</div><div class="thumbs wr">${(LD[TODAY]||[]).map((id,j)=>`<div><img src="${ps(id)}" onclick="askL(${j})"></div>`).join("")}<div class="ph" onclick="askL(-1)">📷<br>إضافة مستند</div></div>`:""}<button class="sec" onclick="clrLeave()">إلغاء الإجازة</button></div>`:`<div class="card"><b>عدم مرور اليوم؟</b><select id="lvs" onchange="setLeave(this.value)"><option value="">اختر نوع الإجازة</option>${LT.map(x=>`<option>${x}</option>`).join("")}</select></div>`;
- return bar+lv+head+vs.map((v,i)=>`<div class="card"><div class="row" style="border:0"><b style="font-size:18px">${i+1}. ${v.office}</b><span>${v.office!==p?'<span class="tag chg">خارج الخطة</span> ':'<span class="tag done">تم ✓</span> '}<a onclick="del(${i})" style="color:#b33">حذف</a></span></div>${needRep(v)?`<div class="thumbs">
- ${["t","l"].map(k=>v[k]?`<div style="flex:1"><img src="${ps(v[k])}" onclick="askV(${i},'${k}')"><div class="muted" style="text-align:center">${NM[k]} ✓</div></div>`:`<div class="ph" onclick="askV(${i},'${k}')">📷<br>${NM[k]}<br><span class="muted">اضغط للتصوير أو الرفع</span></div>`).join("")}</div>`:`<div class="muted" style="padding:4px 0">زيارة المقر: لا تحتاج تقارير</div>`}</div>`).join("")}
+ const lv=LV[TODAY]?`<div class="card" style="background:#eef3ff"><b>${ic("sun")}${LV[TODAY]}</b> <span class="muted">(عدم مرور)</span>${LV[TODAY]==="إجازة رسمية"?`<input type="text" list="offn" placeholder="اسم الإجازة الرسمية (مثال: عيد الفطر)" value="${(LVN[TODAY]||"").replace(/"/g,"&quot;")}" oninput="setLvName(this.value)" style="font:inherit;width:100%;padding:11px;border-radius:10px;border:1px solid #c5d0da;margin-top:8px"><datalist id="offn">${OFFN.map(n=>`<option value="${n}">`).join("")}</datalist>`:""}${LV[TODAY]!=="إجازة رسمية"?`<div class="muted" style="margin-top:10px">${ic("paperclip",16)}صورة مستند الإجازة (اختياري)</div><div class="thumbs wr">${(LD[TODAY]||[]).map((id,j)=>`<div><img src="${ps(id)}" onclick="askL(${j})"></div>`).join("")}<div class="ph" onclick="askL(-1)">${ic("camera",28)}<br>إضافة مستند</div></div>`:""}<button class="sec" onclick="clrLeave()">إلغاء الإجازة</button></div>`:`<div class="card"><b>عدم مرور اليوم؟</b><select id="lvs" onchange="setLeave(this.value)"><option value="">اختر نوع الإجازة</option>${LT.map(x=>`<option>${x}</option>`).join("")}</select></div>`;
+ return bar+lv+head+vs.map((v,i)=>`<div class="card"><div class="row" style="border:0"><b style="font-size:18px">${i+1}. ${v.office}</b><span>${v.office!==p?'<span class="tag chg">خارج الخطة</span> ':'<span class="tag done">'+ic("check",13)+' تم</span> '}<a onclick="del(${i})" style="color:#b33">حذف</a></span></div>${needRep(v)?`<div class="thumbs">
+ ${["t","l"].map(k=>v[k]?`<div style="flex:1"><img src="${ps(v[k])}" onclick="askV(${i},'${k}')"><div class="muted" style="text-align:center">${ic("check",14)} ${NM[k]}</div></div>`:`<div class="ph" onclick="askV(${i},'${k}')">${ic("camera",28)}<br>${NM[k]}<br><span class="muted">اضغط للتصوير أو الرفع</span></div>`).join("")}</div><div class="muted" style="margin-top:12px">نماذج جاهزة تتعبأ تلقائياً</div><div class="dbtns"><button class="sec" onclick="docShow('t',${i})">${ic("stmt",18)}تقرير فني</button><button class="sec" onclick="docShow('l',${i})">${ic("stmt",18)}خطاب إنهاء</button></div>`:`<div class="muted" style="padding:4px 0">زيارة المقر: لا تحتاج تقارير</div>`}</div>`).join("")}
 function month(){const pl=PL[YM]||{};const ds=[...new Set([...Object.keys(pl),...Object.keys(S).filter(d=>d.startsWith(YM)),...Object.keys(LV).filter(d=>d.startsWith(YM))])].sort();
- return picker()+`<div class="card"><b>${ymLabel(YM)}</b><div class="muted">اضغط على أي يوم لتأكيد الزيارة أو إضافة التقارير</div>`+(ds.length?ds.map(d=>{const vs=V(d);return `<div class="row" onclick="openDay('${d}')" style="cursor:pointer"><span>${fmt(d)}</span><span>${LV[d]?`<span class="tag" style="background:#eef3ff">🌴 ${lvLabel(d)}${(LD[d]||[]).length?" 📎":""}</span>`:vs.length?vs.map(v=>`${v.office} ${needRep(v)?(v.t&&v.l?"📎":"⚠"):""}`).join(" + "):`<span class="muted">${pl[d]||""}</span>`} <span class="muted">‹</span></span></div>`}).join(""):`<div class="muted" style="padding:10px 0">لا توجد خطة لهذا الشهر. أضفها من تبويب "الخطة".</div>`)+`</div>`}
+ return picker()+`<div class="card"><b>${ymLabel(YM)}</b><div class="muted">اضغط على أي يوم لتأكيد الزيارة أو إضافة التقارير</div>`+(ds.length?ds.map(d=>{const vs=V(d);return `<div class="row" onclick="openDay('${d}')" style="cursor:pointer"><span>${fmt(d)}</span><span>${LV[d]?`<span class="tag" style="background:#eef3ff">${ic("sun",14)}${lvLabel(d)}${(LD[d]||[]).length?" "+ic("paperclip",14):""}</span>`:vs.length?vs.map(v=>`${v.office} ${needRep(v)?(v.t&&v.l?ic("paperclip",14):ic("alert",14)):""}`).join(" + "):`<span class="muted">${pl[d]||""}</span>`} <span class="muted">‹</span></span></div>`}).join(""):`<div class="muted" style="padding:10px 0">لا توجد خطة لهذا الشهر. أضفها من تبويب "الخطة".</div>`)+`</div>`}
 function setName(v){localStorage.setItem("empname",v)}
 function ymRows(){const rows=[];const ds=[...new Set([...Object.keys(S),...(incLeave()?Object.keys(LV):[])])].filter(d=>d.startsWith(YM)).sort();ds.forEach(d=>{(S[d]||[]).forEach(v=>rows.push([d,v.office]));if(incLeave()&&LV[d])rows.push([d,lvLabel(d)])});return rows}
 function stmt(){const rows=ymRows();const nm=localStorage.getItem("empname")||"سلامة شكري صبري";
@@ -153,7 +216,7 @@ function stmt(){const rows=ymRows();const nm=localStorage.getItem("empname")||"�
  <div class="mon">عن شهر ${MON[+YM.slice(5)-1]} / ${ar(YM.slice(0,4))}</div>
  <table class="st"><tr><th style="width:52%">اسم المكتب</th><th>التاريخ</th><th>اليوم</th></tr>${tr}</table>
  <div class="notes"><p>. مذكرة معروض على رئيس القسم تكنولوجيا المعلومات بمبررات تغيير أيام المرور أو المكتب</p><p>. التأكد من تشغيل ماكينات ال POS و ماكينات ATM واذا وجد عطل يجب كتابته في التقرير</p></div>
- <div class="sig">رئيس قسم تكنولوجيا المعلومات</div></div>${rows.length?"":'<div class="muted noprint" style="text-align:center;margin-bottom:8px">لا توجد زيارات مسجلة في هذا الشهر</div>'}<button class="noprint ok" id="pdfbtn" onclick="dlPdf()">⬇️ تحميل PDF</button><button class="noprint sec" onclick="sharePdf()">📤 مشاركة / فتح في تطبيق آخر</button><button class="noprint sec" onclick="print()">🖨️ طباعة (بديل)</button>`}
+ <div class="sig">رئيس قسم تكنولوجيا المعلومات</div></div>${rows.length?"":'<div class="muted noprint" style="text-align:center;margin-bottom:8px">لا توجد زيارات مسجلة في هذا الشهر</div>'}<button class="noprint ok" id="pdfbtn" onclick="dlPdf()">${ic("download")}تحميل PDF</button><button class="noprint sec" onclick="sharePdf()">${ic("share")}مشاركة / فتح في تطبيق آخر</button><button class="noprint sec" onclick="print()">${ic("printer")}طباعة (بديل)</button>`}
 async function makePdf(){
  await document.fonts.load('700 40px CairoE');await document.fonts.load('400 40px CairoE');
  const rows=ymRows();const nm=(localStorage.getItem("empname")||"سلامة شكري صبري");
@@ -210,7 +273,7 @@ function pdfBytes(cs){cs=[].concat(cs);
 function dl(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),1000)}
 async function dlPdf(){const b=document.getElementById("pdfbtn");b.textContent="جاري التجهيز...";
  try{dl(new Blob([pdfBytes(await curPdf())],{type:"application/pdf"}),curName())}catch(e){alert("تعذر إنشاء الملف: "+e.message)}
- b.textContent="⬇️ تحميل PDF"}
+ b.innerHTML=ic("download")+"تحميل PDF"}
 async function sharePdf(){
  try{const f=new File([pdfBytes(await curPdf())],curName(),{type:"application/pdf"});
   if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:"بيان مرور"});else dl(f,f.name)}catch(e){if(e.name!=="AbortError")alert("تعذرت المشاركة: "+e.message)}}
@@ -235,12 +298,12 @@ async function archDl(t){const b=await archBuild(t);if(b)dl(new Blob([b],{type:"
 async function archShare(t){const b=await archBuild(t);if(!b)return;try{const f=new File([b],archName(t),{type:"application/pdf"});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:"تقارير المرور"});else dl(f,f.name)}catch(e){if(e.name!=="AbortError")alert("تعذرت المشاركة: "+e.message)}}
 function archPrint(t){const its=archSel(t);if(!its.length)return alert("لا توجد صور");document.getElementById("pa").innerHTML=its.map(it=>`<div class="pa-pg"><b>${it.cap}</b><div>${fmt(it.d)} ${ar(it.d.slice(0,4))}</div><img src="${ps(it.id)}"></div>`).join("");document.body.classList.add("pr-arch");
  window.onafterprint=()=>{document.body.classList.remove("pr-arch");document.getElementById("pa").innerHTML=""};setTimeout(()=>print(),400)}
-const arBtns=t=>`<button class="noprint ok" onclick="archDl('${t}')">⬇️ تحميل PDF</button><button class="noprint sec" onclick="archShare('${t}')">📤 مشاركة / فتح في تطبيق آخر</button><button class="noprint sec" onclick="archPrint('${t}')">🖨️ طباعة</button>`;
+const arBtns=t=>`<button class="noprint ok" onclick="archDl('${t}')">${ic("download")}تحميل PDF</button><button class="noprint sec" onclick="archShare('${t}')">${ic("share")}مشاركة / فتح في تطبيق آخر</button><button class="noprint sec" onclick="archPrint('${t}')">${ic("printer")}طباعة</button>`;
 function arch(){const its=items(YM,false);
  const days=[...new Set([...Object.keys(S).filter(d=>d.startsWith(YM)&&S[d].some(needRep)),...Object.keys(LD).filter(d=>d.startsWith(YM)&&LV[d])])].sort();
  const card=d=>{const vs=V(d).filter(needRep);
-  return `<div class="card"><div class="row" style="border:0"><b>${fmt(d)}</b><span><a onclick="archDl('${d}')" style="color:#0b5c8e">⬇️ PDF</a> &nbsp; <a onclick="openDay('${d}')" style="color:#0b5c8e">فتح اليوم ›</a></span></div>`
-  +(LV[d]?`<div class="tag" style="background:#eef3ff">🌴 ${lvLabel(d)}</div><div class="thumbs wr">${(LD[d]||[]).map((id,j)=>th(id,"مستند "+lvLabel(d),"مستند "+ar(j+1))).join("")||'<span class="muted" style="margin-top:6px">لا يوجد مستند مرفق</span>'}</div>`:"")
+  return `<div class="card"><div class="row" style="border:0"><b>${fmt(d)}</b><span><a onclick="archDl('${d}')" style="color:#0b5c8e">${ic("download",16)}PDF</a> &nbsp; <a onclick="openDay('${d}')" style="color:#0b5c8e">فتح اليوم ›</a></span></div>`
+  +(LV[d]?`<div class="tag" style="background:#eef3ff">${ic("sun",14)}${lvLabel(d)}</div><div class="thumbs wr">${(LD[d]||[]).map((id,j)=>th(id,"مستند "+lvLabel(d),"مستند "+ar(j+1))).join("")||'<span class="muted" style="margin-top:6px">لا يوجد مستند مرفق</span>'}</div>`:"")
   +vs.map(v=>`<div style="margin-top:8px"><b>${v.office}</b>${!v.t||!v.l?' <span class="tag chg">ناقص</span>':""}<div class="thumbs">${["t","l"].map(k=>v[k]?th(v[k],NM[k]+" - "+v.office,NM[k]):`<div class="ph">${NM[k]}<br><span class="muted">غير مرفق</span></div>`).map(x=>x.replace("<div>",'<div style="flex:1">')).join("")}</div></div>`).join("")+`</div>`};
  return picker()+`<div class="card"><b>أرشيف ${ymLabel(YM)}</b><div class="muted">${ar(its.length)} صورة محفوظة. اضغط على أي صورة لعرضها كاملة.</div></div>`+(days.length?days.map(card).join("")+arBtns(""):'<div class="muted" style="text-align:center;padding:16px">لا توجد تقارير أو مستندات في هذا الشهر</div>')}
 function lvLog(){const ds=Object.keys(LV).filter(d=>d.startsWith(LY)&&LT.includes(LV[d])).sort();if(!ds.length)return"";
@@ -257,9 +320,9 @@ function planEd(){if(!EDIT)editLoad(YM);const os=offices();
  <button class="sec" onclick="copyPrev()">نسخ خطة الشهر السابق</button>
  <select id="fillsel"><option value="">املأ كل الأيام الفاضية بـ...</option>${os.map(o=>`<option>${o}</option>`).join("")}</select><button class="sec" onclick="fillBlank()">تعبئة</button></div>
  <div class="card">${editDays().map(d=>`<div class="row"><span>${fmt(d)}</span><select style="width:55%;margin:0" onchange="setOff('${d}',this)">${opt(EDIT.vals[d])}</select></div>`).join("")}</div>
- <button class="ok" onclick="savePlan()">💾 حفظ خطة ${ymLabel(EDIT.ym)}</button>
+ <button class="ok" onclick="savePlan()">${ic("save")}حفظ خطة ${ymLabel(EDIT.ym)}</button>
  <div class="card" style="margin-top:12px"><b>نسخة احتياطية</b><div class="muted">بياناتك محفوظة على الموبايل فقط. احفظ نسخة من وقت لآخر.</div>
- <button class="sec" onclick="expo()">⬇️ حفظ نسخة احتياطية</button><button class="sec" onclick="impo()">⬆️ استرجاع من نسخة</button></div>`}
+ <button class="sec" onclick="expo()">${ic("download")}حفظ نسخة احتياطية</button><button class="sec" onclick="impo()">${ic("upload")}استرجاع من نسخة</button></div>`}
 function setOff(d,sel){if(sel.value==="__new"){const n=(prompt("اسم المكتب الجديد")||"").trim();if(n){if(!offices().includes(n))CUSTOM.push(n);EDIT.vals[d]=n;savePL()}else delete EDIT.vals[d];render()}else if(sel.value)EDIT.vals[d]=sel.value;else delete EDIT.vals[d]}
 function fillBlank(){const v=document.getElementById("fillsel").value;if(!v)return;editDays().forEach(d=>{if(!EDIT.vals[d])EDIT.vals[d]=v});render()}
 function copyPrev(){let y=+EDIT.ym.slice(0,4),m=+EDIT.ym.slice(5)-1;y+=m?0:-1;m=m?m-1:11;const pv=PL[y+"-"+String(m+1).padStart(2,"0")];
@@ -268,12 +331,12 @@ function copyPrev(){let y=+EDIT.ym.slice(0,4),m=+EDIT.ym.slice(5)-1;y+=m?0:-1;m=
  EDIT.vals={};const days=new Set(editDays());Object.keys(pv).forEach(d=>{const nd=EDIT.ym+d.slice(7);if(days.has(nd))EDIT.vals[nd]=pv[d]});render()}
 function savePlan(){const v={};Object.keys(EDIT.vals).sort().forEach(d=>{if(EDIT.vals[d])v[d]=EDIT.vals[d]});
  if(!Object.keys(v).length){alert("الخطة فاضية");return}PL[EDIT.ym]=v;savePL();YM=EDIT.ym;localStorage.setItem("ym",YM);tab="month";location.hash="month";alert("تم حفظ الخطة");render()}
-async function expo(){const ph={};[...Object.values(S).flat().flatMap(v=>[v.t,v.l]),...Object.values(LD).flat()].forEach(x=>{if(x&&PH[x])ph[x]=PH[x]});const d={v:2,plans:PL,visits:S,leaves:LV,leaveNames:LVN,leaveDocs:LD,photos:ph,offices:CUSTOM,name:localStorage.getItem("empname")||""};
+async function expo(){const ph={};[...Object.values(S).flat().flatMap(v=>[v.t,v.l]),...Object.values(LD).flat()].forEach(x=>{if(x&&PH[x])ph[x]=PH[x]});const d={v:2,plans:PL,visits:S,leaves:LV,leaveNames:LVN,leaveDocs:LD,photos:ph,offices:CUSTOM,name:localStorage.getItem("empname")||"",reports:REP,officeAgents:OA,letterEnd:LET};
  dl(new Blob([JSON.stringify(d)],{type:"application/json"}),"it-plan-backup-"+iso(new Date())+".json")}
 function impo(){const f=document.createElement("input");f.type="file";f.accept=".json,application/json";f.onchange=async()=>{try{const d=JSON.parse(await f.files[0].text());
  if(!d.plans||!d.visits)throw new Error("ملف غير صحيح");if(!confirm("سيتم استبدال كل البيانات الحالية بالنسخة. متأكد؟"))return;
  localStorage.setItem("plans",JSON.stringify(d.plans));localStorage.setItem("visits2",JSON.stringify(d.visits));localStorage.setItem("offices",JSON.stringify(d.offices||[]));if(d.name)localStorage.setItem("empname",d.name);
- localStorage.setItem("leaves",JSON.stringify(d.leaves||{}));LV=d.leaves||{};LVN=d.leaveNames||{};localStorage.setItem("leaveNames",JSON.stringify(LVN));PL=d.plans;S=d.visits;CUSTOM=d.offices||[];LD=d.leaveDocs||{};saveLD();for(const k in(d.photos||{})){PH[k]=d.photos[k];await idbPut(k,d.photos[k])}await migrate();EDIT=null;alert("تم الاسترجاع");render()}catch(e){alert("تعذر الاسترجاع: "+e.message)}};f.click()}
+ localStorage.setItem("leaves",JSON.stringify(d.leaves||{}));LV=d.leaves||{};LVN=d.leaveNames||{};localStorage.setItem("leaveNames",JSON.stringify(LVN));PL=d.plans;S=d.visits;CUSTOM=d.offices||[];LD=d.leaveDocs||{};saveLD();REP=d.reports||{};saveREP();OA=d.officeAgents||{};saveOA();LET=d.letterEnd||{};saveLET();for(const k in(d.photos||{})){PH[k]=d.photos[k];await idbPut(k,d.photos[k])}await migrate();EDIT=null;alert("تم الاسترجاع");render()}catch(e){alert("تعذر الاسترجاع: "+e.message)}};f.click()}
 
 let LY=localStorage.getItem("ly")||REAL.slice(0,4);
 const curPdf=()=>tab==="lv"?makeLeavePdf():makePdf();
@@ -289,7 +352,7 @@ function leaves(){const g=lvData(),ys=[...new Set([...Object.keys(LV).map(d=>d.s
  <div class="ttl">تقرير الإجازات السنوي</div><div class="ttl" style="margin-top:0;font-size:13px">السيد / ${nm} أخصائي تشغيل نظم ومعلومات</div>
  <div class="mon">عن عام ${ar(LY)}</div>${sec}
  <div class="lvh" style="margin-top:12px">الإجمالي</div><table class="st"><tr><th>نوع الإجازة</th><th style="width:25%">العدد</th></tr>${LT.map(t=>`<tr><td>${t}</td><td>${ar(g[t].length)}</td></tr>`).join("")}<tr><th>إجمالي الإجازات</th><th>${ar(tot)}</th></tr></table></div>
- <button class="noprint ok" id="pdfbtn" onclick="dlPdf()">⬇️ تحميل PDF</button><button class="noprint sec" onclick="sharePdf()">📤 مشاركة / فتح في تطبيق آخر</button>`}
+ <button class="noprint ok" id="pdfbtn" onclick="dlPdf()">${ic("download")}تحميل PDF</button><button class="noprint sec" onclick="sharePdf()">${ic("share")}مشاركة / فتح في تطبيق آخر</button>`}
 async function makeLeavePdf(){
  await document.fonts.load('700 40px CairoE');await document.fonts.load('400 40px CairoE');
  const g=lvData(),nm=localStorage.getItem("empname")||"سلامة شكري صبري",W=1700,H=2200,R=W-170,L=170,pages=[];let x,y,c;
@@ -315,6 +378,203 @@ async function makeLeavePdf(){
  row(["نوع الإجازة","العدد"],1,xs2,2);LT.forEach(t=>row([t,ar(g[t].length)],0,xs2,2));row(["إجمالي الإجازات",ar(tot)],1,xs2,2);
  return pages;
 }
+
+// ================= v11: تقرير فني + خطاب انهاء مامورية =================
+const DEFAULTS=[
+ ["الاجهزه","تعمل بحاله جيده","تم عمل الصيانه الدوريه"],
+ ["الطابعات","تعمل بحاله جيده","تم عمل فحص للطابعات والتأكد من الاحبار و حالة الطابعات"],
+ ["الراوتر و السويتشات","الشبكة تعمل جيداً","تم التأكد من عمل الشبكة و جميع النقاط تعمل و التأكيد على عدم تغيير النقاط بين الاجهزه."],
+ ["الانظمه","جميع الخدمات تعمل بانتظام","تم متابعة اعمال المكتب حتى نهاية عمل اليوم."],
+ ["الدومين","يعمل","تم التأكد من تشغيل الدومين الخاص بالمكتب و التأكيد على استخدام كل مستخدم للدومين الخاص به"]];
+const SUGS=[["تعمل بحالة جيدة","تعمل مع ملاحظات","لا تعمل","تم إصلاحها"],
+ ["تم الفحص والتأكد","تم عمل الصيانة الدورية","تم إبلاغ المسؤول","تحتاج قطع غيار"]];
+let SG={j:0,f:1};
+let REP=J("reports",{}),OA=J("officeAgents",{});
+const saveREP=()=>localStorage.setItem("reports",JSON.stringify(REP));
+const saveOA=()=>localStorage.setItem("officeAgents",JSON.stringify(OA));
+let LET=J("letterEnd",{});
+const saveLET=()=>localStorage.setItem("letterEnd",JSON.stringify(LET));
+function letterMode(d,o,i){const k=d+"|"+o;if(LET[k])return LET[k];
+ const n=V(d).length;return i>=n-1?"end":"after"}
+const lchHTML=()=>{const m=letterMode(DK.d,DK.o,DK.i);return '<span style="color:#cfe;font-size:12px;align-self:center">آخر جملة:</span>'
+ +'<button class="chip'+(m==="end"?" on":"")+'" onclick="setLetterMode(\'end\')">في نهاية عمل اليوم</button>'
+ +'<button class="chip'+(m==="after"?" on":"")+'" onclick="setLetterMode(\'after\')">عقب عمل اللازم</button>'};
+function setLetterMode(m){LET[DK.d+"|"+DK.o]=m;saveLET();const e=document.getElementById("lch");if(e)e.innerHTML=lchHTML();docPaint()}
+const nfOn=()=>repOf(DK.d,DK.o).nf===true;
+const nfHTML=()=>'<span style="color:#cfe;font-size:12px;align-self:center">التقرير:</span>'
+ +'<button class="chip'+(nfOn()?" on":"")+'" onclick="setNF('+(nfOn()?"false":"true")+')">لا يوجد أعطال</button>';
+function setNF(v){const r=repOf(DK.d,DK.o);r.nf=!!v;saveREP();
+ const e=document.getElementById("nf");if(e)e.innerHTML=nfHTML();
+ const sh=document.getElementById("sheet");
+ if(sh&&!sh.hidden&&document.getElementById("rr")){docEdit();return}
+ if(!sh||sh.hidden)docPaint()}
+const agentOf=o=>OA[o]||"";
+function repOf(d,o){const k=d+"|"+o;let r=REP[k];
+ if(r&&Array.isArray(r.rows)&&r.rows.length){
+  let ch=false;
+  r.rows=r.rows.map((a,i)=>{if(Array.isArray(a)&&a.length===3)return a;ch=true;
+   const d0=DEFAULTS[i]||["","",""];return [a&&a[0]?a[0]:d0[0],d0[1],a&&a[1]?a[1]:""]});
+  if(ch)saveREP();
+  return r}
+ r=REP[k]={rows:DEFAULTS.map(a=>a.slice()),nf:true};saveREP();return r}
+const esc=t=>String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const LOGO="data:image/jpeg;base64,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";
+let LOGOIM=null;
+const logoImg=()=>new Promise(res=>{if(LOGOIM)return res(LOGOIM);const i=new Image();i.onload=()=>{LOGOIM=i;res(i)};i.onerror=()=>res(null);i.src=LOGO});
+
+async function docCanvas(kind,d,o,i){
+ try{await document.fonts.load('700 40px CairoE');await document.fonts.load('400 40px CairoE')}catch(e){}
+ const W=1700,H=2200,c=document.createElement("canvas");c.width=W;c.height=H;
+ const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,H);x.fillStyle="#000";x.strokeStyle="#000";
+ x.textBaseline="middle";x.direction="rtl";
+ const F=(w,z)=>x.font=w+" "+z+"px CairoE, sans-serif";
+ const wrap=(t,mw)=>{const ws=String(t||"").split(/\s+/).filter(Boolean);const ls=[];let cur="";
+  ws.forEach(k=>{const tt=cur?cur+" "+k:k;if(x.measureText(tt).width>mw&&cur){ls.push(cur);cur=k}else cur=tt});
+  if(cur)ls.push(cur);return ls.length?ls:[""]};
+ const fit=(t,mw,z,mi)=>{let q=z;F(700,q);while(q>mi&&x.measureText(t).width>mw){q-=2;F(700,q)}return q};
+ const dt=new Date(d+"T12:00");
+ const dstr=dt.getDate()+"/"+(dt.getMonth()+1)+"/"+dt.getFullYear();
+ const day=DAYS[dt.getDay()];
+ const nm=localStorage.getItem("empname")||"سلامة شكري صبري";
+ const im=await logoImg();
+ const rr=(cx,yy,w,h,r)=>{x.beginPath();x.moveTo(cx+r,yy);x.lineTo(cx+w-r,yy);x.quadraticCurveTo(cx+w,yy,cx+w,yy+r);
+  x.lineTo(cx+w,yy+h-r);x.quadraticCurveTo(cx+w,yy+h,cx+w-r,yy+h);x.lineTo(cx+r,yy+h);
+  x.quadraticCurveTo(cx,yy+h,cx,yy+h-r);x.lineTo(cx,yy+r);x.quadraticCurveTo(cx,yy,cx+r,yy);x.closePath()};
+
+ if(kind==="t"){
+  x.lineWidth=12;x.strokeRect(60,60,W-120,H-120);
+  x.lineWidth=4;x.strokeRect(92,92,W-184,H-184);
+  const RX=1486;
+  F(700,46);x.textAlign="right";
+  ["قطاع مصر العليا","منطقة بريد البحر الاحمر","الــدعـــــم الفنـــــي"].forEach((t,i)=>x.fillText(t,RX,178+i*64));
+  if(im){const lw=390,lh=lw*im.naturalHeight/im.naturalWidth;x.drawImage(im,150,240-lh/2,lw,lh)}
+  // double rule + title box
+  const ty=486;
+  x.lineWidth=7;x.beginPath();x.moveTo(112,ty-24);x.lineTo(642,ty-24);x.moveTo(1058,ty-24);x.lineTo(1588,ty-24);x.stroke();
+  x.lineWidth=2.5;x.beginPath();x.moveTo(112,ty-8);x.lineTo(642,ty-8);x.moveTo(1058,ty-8);x.lineTo(1588,ty-8);x.stroke();
+  x.fillStyle="#fff";x.lineWidth=5;rr(642,ty-60,416,104,30);x.fill();x.stroke();
+  x.fillStyle="#000";F(700,54);x.textAlign="center";x.fillText("تقرير فني",850,ty-8);
+  // info block
+  const y0=630, GAP=84;
+  const L2=[["مكتب بريد : "+o,"التاريخ : "+day+"   "+dstr],
+            ["اخصائي تشغيل نظم : "+nm,"وكيل المكتب : "+(agentOf(o)||".........................")]];
+  L2.forEach((r,i)=>{const y=y0+i*GAP;
+   let z=fit(r[0],640,40,24);F(700,z);x.textAlign="right";x.fillText(r[0],RX,y);
+   z=fit(r[1],630,40,24);F(700,z);x.textAlign="right";x.fillText(r[1],852,y)});
+  // table
+  const T=repOf(d,o),RWS=T.nf===true?DEFAULTS.map(a=>a.slice()):T.rows,X1=112,X2=1588,TOP=y0+GAP+64,BOT=1832,PAD=26,LH=1.55,HH=96;
+  const wB=400,wS=512,D1=X2-wB,D2=X2-wB-wS;
+  const cw=[wB-PAD*2,wS-PAD*2,(D2-X1)-PAD*2];
+  const cen=[(D1+X2)/2,(D2+D1)/2,(X1+D2)/2];
+  let fs=32;
+  const meas=()=>RWS.map(r=>{F(700,fs);const a=wrap(r[0],cw[0]).length;
+   F(400,fs);const b=wrap(r[1],cw[1]).length,c=wrap(r[2],cw[2]).length;
+   return Math.max(a,b,c)*fs*LH+PAD*2});
+  let hs=meas(),tot=HH+hs.reduce((a,b)=>a+b,0);
+  while(tot>BOT-TOP&&fs>17){fs-=1;hs=meas();tot=HH+hs.reduce((a,b)=>a+b,0)}
+  const extra=RWS.length?Math.max(0,(BOT-TOP-tot)/RWS.length):0;
+  const cell=(t,ci,yy,h)=>{F(ci?400:700,fs);const ls=wrap(t,cw[ci]);const th=ls.length*fs*LH;
+   let y=yy+h/2-th/2+fs*0.8;x.textAlign="center";ls.forEach(l=>{x.fillText(l,cen[ci],y);y+=fs*LH})};
+  x.lineWidth=3;let y=TOP;
+  x.strokeRect(X1,y,X2-X1,HH);
+  x.beginPath();x.moveTo(D1,y);x.lineTo(D1,y+HH);x.moveTo(D2,y);x.lineTo(D2,y+HH);x.stroke();
+  F(700,32);x.textAlign="center";["البيان","الحالة","الإجراء"].forEach((t,i)=>x.fillText(t,cen[i],y+HH/2+2));
+  y+=HH;
+  RWS.forEach((r,i)=>{const h=hs[i]+extra;
+   x.strokeRect(X1,y,X2-X1,h);
+   x.beginPath();x.moveTo(D1,y);x.lineTo(D1,y+h);x.moveTo(D2,y);x.lineTo(D2,y+h);x.stroke();
+   cell(r[0],0,y,h);cell(r[1],1,y,h);cell(r[2],2,y,h);y+=h});
+  // footer
+  F(700,40);x.textAlign="right";x.fillText("مدير المكتب",1560,1930);
+  x.textAlign="left";x.fillText("اخصائي تشغيل نظم",120,1930);
+  x.lineWidth=4;x.beginPath();x.ellipse(850,1938,168,80,0,0,Math.PI*2);x.stroke();
+ }else{
+  const RX=1560;
+  if(im){const lw=430,lh=lw*im.naturalHeight/im.naturalWidth;x.drawImage(im,RX-lw,140,lw,lh)}
+  const tx=RX-500;
+  F(700,42);x.textAlign="right";
+  ["الهيئة القومية للبريد","منطقة بريد البحر الاحمر","مكتب / "+o].forEach((t,i)=>x.fillText(t,tx,178+i*64));
+  F(700,50);x.fillText("خطاب انهاء مامورية",tx,178+3*64+18);
+  F(700,40);x.fillText(".........................",tx,178+3*64+96);
+  F(700,44);
+  const tail=letterMode(d,o,i||0)==="after"?"و قام بعمل اللازم و انهى ماموريته عقب عمل اللازم ."
+   :"و قام بعمل اللازم و انهى ماموريته في  نهاية عمل  اليوم .";
+  ["السيد الاستاذ / رئيس الدعم الفني",
+   "نحيط علم سيادتكم بانه قد حضر  السيد / "+nm,
+   "اليوم   "+day+"   الموافق   "+dstr,
+   tail].forEach((t,i)=>x.fillText(t,RX,660+i*86));
+  F(700,44);x.fillText("مدير المكتب",RX,1050);
+  x.textAlign="left";x.fillText("(                        )",150,1120);
+ }
+ return c;
+}
+
+let DK=null;
+async function docShow(kind,i){const v=V(TODAY)[i];if(!v)return;
+ DK={kind,d:TODAY,o:v.office,i};
+ const w=document.getElementById("dv");w.hidden=false;
+ w.innerHTML='<div class="dh"><b>'+(kind==="t"?"التقرير الفني":"خطاب إنهاء المأمورية")+'</b><a onclick="docClose()">'+ic("x",20)+' إغلاق</a></div>'
+  +'<div class="db" id="db"></div>'
+  +(kind==="l"?'<div class="df lchrow" id="lch">'+lchHTML()+'</div>':"")
+  +(kind==="t"?'<div class="df lchrow" id="nf">'+nfHTML()+'</div>':"")
+  +'<div class="df">'
+  +(kind==="t"?'<button class="sec" onclick="docEdit()">'+ic("save",18)+'تعديل</button>':"")
+  +'<button class="ok" onclick="docDl()">'+ic("download",18)+'تحميل PDF</button>'
+  +'<button class="sec" onclick="docShare()">'+ic("share",18)+'مشاركة</button>'
+  +'<button class="sec" onclick="docPrint()">'+ic("printer",18)+'طباعة</button></div>';
+ await docPaint()}
+const docClose=()=>{const w=document.getElementById("dv");w.hidden=true;w.innerHTML=""};
+async function docPaint(){const box=document.getElementById("db");if(!box)return;
+ box.innerHTML='<div style="color:#cfe;padding:24px">جاري التجهيز...</div>';
+ try{const c=await docCanvas(DK.kind,DK.d,DK.o,DK.i);if(!box.isConnected)return;
+  box.innerHTML="";const im=new Image();im.src=c.toDataURL("image/jpeg",.93);im.onclick=()=>im.classList.toggle("big");box.appendChild(im)}
+ catch(e){box.innerHTML='<div style="color:#fdd;padding:24px">تعذر التجهيز: '+esc(e.message)+'</div>'}}
+const docName=()=>DK.kind==="t"?"تقرير-فني-"+DK.d+".pdf":"انهاء-مامورية-"+DK.d+".pdf";
+async function docBlob(){const c=await docCanvas(DK.kind,DK.d,DK.o,DK.i);return new Blob([pdfBytes([c])],{type:"application/pdf"})}
+async function docDl(){try{dl(await docBlob(),docName())}catch(e){alert("تعذر إنشاء الملف: "+e.message)}}
+async function docShare(){try{const f=new File([await docBlob()],docName(),{type:"application/pdf"});
+  if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:"نموذج"});
+  else dl(f,f.name)}catch(e){if(e.name!=="AbortError")alert("تعذرت المشاركة: "+e.message)}}
+async function docPrint(){try{const c=await docCanvas(DK.kind,DK.d,DK.o,DK.i);
+  document.getElementById("pa").innerHTML='<div class="pa-pg"><img src="'+c.toDataURL("image/jpeg",.93)+'"></div>';
+  const cl=()=>{document.body.classList.remove("pr-doc");document.getElementById("pa").innerHTML=""};
+  window.addEventListener("afterprint",cl,{once:true});
+  document.body.classList.add("pr-doc");
+  setTimeout(()=>{window.print();setTimeout(cl,2000)},150)}catch(e){alert("تعذرت الطباعة: "+e.message)}}
+
+function docEdit(){const r=repOf(DK.d,DK.o);SG={j:0,f:1};
+ document.getElementById("sheet").innerHTML='<div class="sh"><b>تعبئة التقرير الفني</b>'
+ +'<div class="muted">'+esc(DK.o)+' · '+fmt(DK.d)+'</div>'
+ +'<div class="nfb'+(r.nf?" on":"")+'"><label><input type="checkbox"'+(r.nf?" checked":"")+' onchange="setNF(this.checked)"> لا يوجد أعطال</label>'
+ +'<div class="muted">'+(r.nf?"التقرير هيطلع بنص النموذج الافتراضي زي ما هو، والخانات مقفولة. شيل العلامة لو فيه أعطال عايز تكتبها.":"اكتب الحالة والإجراء لكل بند، أو اضغط على الاقتراحات تحت.")+'</div></div>'
+ +'<div class="muted" style="margin-top:10px">وكيل المكتب</div>'
+ +'<input type="text" id="oa" value="'+esc(agentOf(DK.o))+'" placeholder="اسم وكيل المكتب" oninput="OA[DK.o]=this.value.trim();saveOA()">'
+ +'<div class="muted" style="margin-top:14px">البنود: اكتب الحالة والإجراء لكل بند (أو اضغط على الاقتراحات تحت)</div>'
+ +'<div id="rr"'+(r.nf?' class="lk"':"")+'>'+r.rows.map((row,j)=>'<div class="er"><div class="erh"><span>بند '+(j+1)+'</span>'
+   +(r.rows.length>1&&!r.nf?'<a onclick="rowDel('+j+')" style="color:#b33">حذف</a>':"")+'</div>'
+   +'<input type="text" value="'+esc(row[0])+'" placeholder="البيان"'+(r.nf?" disabled":"")+' oninput="setCell('+j+',0,this.value)">'
+   +'<div class="fl">الحالة</div>'
+   +'<input type="text" id="f'+j+'_1" placeholder="حالة البند"'+(r.nf?" disabled":"")+' onfocus="sugBar('+j+',1)" oninput="setCell('+j+',1,this.value)" value="'+esc(row[1])+'">'
+   +'<div class="fl">الإجراء</div>'
+   +'<textarea id="f'+j+'_2" rows="2" placeholder="ما تم عمله"'+(r.nf?" disabled":"")+' onfocus="sugBar('+j+',2)" oninput="setCell('+j+',2,this.value)">'+esc(row[2])+'</textarea>'
+   +'</div>').join("")+'</div>'
+ +'<div id="sug" class="sug"></div>'
+ +'<button class="sec" onclick="rowAdd()"'+(r.nf?" disabled":"")+'>+ إضافة بند</button>'
+ +'<button class="sec" onclick="rowReset()"'+(r.nf?" disabled":"")+'>استرجاع النص الافتراضي</button>'
+ +'<button class="ok" onclick="closeSheet();docShow(DK.kind,DK.i)">تم</button></div>';
+ const sh=document.getElementById("sheet");
+ sh.classList.add("top");sh.hidden=false;sh.querySelector(".sh").scrollTop=0;
+ if(r.nf){const g=document.getElementById("sug");if(g)g.innerHTML=""}else sugBar(0,1)}
+function sugBar(j,f){SG={j,f};const e=document.getElementById("sug");if(!e)return;
+ e.innerHTML='<span class="muted">اقتراحات '+(f===1?"الحالة":"الإجراء")+':</span>'
+  +SUGS[f-1].map(t=>'<button class="chip" onclick="useSug(this.textContent)">'+t+'</button>').join("")}
+function useSug(t){if(nfOn())return;const el=document.getElementById("f"+SG.j+"_"+SG.f);if(!el)return;
+ el.value=t;setCell(SG.j,SG.f,t)}
+function setCell(j,k,v){const r=repOf(DK.d,DK.o);if(r.nf)return;if(!r.rows[j])return;r.rows[j][k]=v;saveREP()}
+function rowAdd(){const r=repOf(DK.d,DK.o);if(r.nf)return;r.rows.push(["بند جديد","",""]);saveREP();docEdit()}
+function rowDel(j){const r=repOf(DK.d,DK.o);if(r.nf)return;if(r.rows.length<=1)return;r.rows.splice(j,1);saveREP();docEdit()}
+function rowReset(){const r=repOf(DK.d,DK.o);if(r.nf)return;if(!confirm("استرجاع البنود الافتراضية؟"))return;r.rows=DEFAULTS.map(a=>a.slice());saveREP();docEdit()}
+
 function render(){document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.t==tab));
  document.getElementById("hd").innerHTML='<span dir="ltr">IT Monthly Plan</span> <span style="font-weight:400;opacity:.8;font-size:14px">· '+{today:"اليوم",month:"خطة الشهر",stmt:"بيان مرور",arch:"الأرشيف",lv:"الإجازات",plan:"الخطة"}[tab]+"</span>";
  document.getElementById("app").innerHTML=({today,month,stmt,arch,lv:()=>leaves()+lvLog(),plan:planEd}[tab]||today)()}
