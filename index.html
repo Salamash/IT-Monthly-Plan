@@ -23,7 +23,7 @@ nav a{flex:1;text-align:center;padding:12px 4px;font-size:14px;color:#6b7a88;fon
 .ph{flex:1;border:2px dashed #c5d0da;border-radius:10px;padding:10px;text-align:center;font-size:14px}
 table{width:100%;border-collapse:collapse;font-size:15px}th,td{border:1px solid #333;padding:7px;text-align:center}
 .print h2{text-align:center;margin:6px 0}
-@media print{header,nav,.noprint{display:none!important}body{background:#fff;padding:0}.card{box-shadow:none;padding:0}}
+@media print{header,nav,.noprint,.byline{display:none!important}body{background:#fff;padding:0}.card{box-shadow:none;padding:0}}
 .sheet{background:#fff;border:4px double #000;padding:14px;font-size:12px;aspect-ratio:8.5/11;display:flex;flex-direction:column;margin-bottom:12px}
 .hdr{display:flex;justify-content:space-between;align-items:center}.hdr img{height:62px}.hl{display:flex;flex-direction:column;gap:6px;font-size:13px}
 .ttl{text-align:center;font-weight:700;font-size:14px;margin:12px 0 8px}.ttl input{font:inherit;border:0;border-bottom:1px dotted #999;text-align:center;background:none}
@@ -47,6 +47,10 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{border:1px solid 
 
 body{background:#f2f5f8;padding-bottom:84px}
 header{background:linear-gradient(135deg,#0d6aa3,#08486f);padding:16px 18px;font-size:18px;box-shadow:0 2px 12px #0b5c8e40;position:sticky;top:0;z-index:5;letter-spacing:.2px}
+.hdrow{display:flex;align-items:baseline;gap:4px;flex-wrap:wrap}
+.hsec{font-weight:400;opacity:.8;font-size:14px}
+.hby{font-size:11.5px;font-weight:400;opacity:.72;margin-top:3px;letter-spacing:0}
+.byline{text-align:center;font-size:11.5px;color:#93a4b2;padding:18px 0 10px}
 .card{border-radius:18px;border:1px solid #e4ebf1;box-shadow:0 2px 12px #0b5c8e12;padding:16px}
 button,.btn{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:13px 14px;background:linear-gradient(135deg,#0d6aa3,#0b5c8e);box-shadow:0 2px 6px #0b5c8e33}
 button.sec,.btn.sec{background:#e6eff6;color:#0b5c8e;box-shadow:none}button.ok{background:linear-gradient(135deg,#23a05b,#1b8049);box-shadow:0 2px 6px #1f8a4c33}
@@ -576,8 +580,10 @@ function rowDel(j){const r=repOf(DK.d,DK.o);if(r.nf)return;if(r.rows.length<=1)r
 function rowReset(){const r=repOf(DK.d,DK.o);if(r.nf)return;if(!confirm("استرجاع البنود الافتراضية؟"))return;r.rows=DEFAULTS.map(a=>a.slice());saveREP();docEdit()}
 
 function render(){document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.t==tab));
- document.getElementById("hd").innerHTML='<span dir="ltr">IT Monthly Plan</span> <span style="font-weight:400;opacity:.8;font-size:14px">· '+{today:"اليوم",month:"خطة الشهر",stmt:"بيان مرور",arch:"الأرشيف",lv:"الإجازات",plan:"الخطة"}[tab]+"</span>";
- document.getElementById("app").innerHTML=({today,month,stmt,arch,lv:()=>leaves()+lvLog(),plan:planEd}[tab]||today)()}
+ document.getElementById("hd").innerHTML='<div class="hdrow"><span dir="ltr">IT Monthly Plan</span> <span class="hsec">· '+{today:"اليوم",month:"خطة الشهر",stmt:"بيان مرور",arch:"الأرشيف",lv:"الإجازات",plan:"الخطة"}[tab]+'</span></div>'
+  +'<div class="hby">إعداد: '+esc(localStorage.getItem("empname")||"سلامة شكري صبري")+'</div>';
+ document.getElementById("app").innerHTML=({today,month,stmt,arch,lv:()=>leaves()+lvLog(),plan:planEd}[tab]||today)()
+  +'<div class="byline">إعداد: '+esc(localStorage.getItem("empname")||"سلامة شكري صبري")+' · IT Monthly Plan</div>'}
 document.querySelectorAll("nav a").forEach(a=>a.onclick=()=>{tab=a.dataset.t;location.hash=tab;render()});
 initDB().then(render);
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
